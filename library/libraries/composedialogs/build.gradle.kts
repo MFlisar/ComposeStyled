@@ -40,8 +40,12 @@ val androidConfig = AndroidLibraryConfig.create(
     libraryModuleConfig = module,
     compileSdk = app.versions.compileSdk,
     minSdk = app.versions.minSdk,
-    enableAndroidResources = false
+    enableAndroidResources = true
 )
+
+compose.resources {
+    packageOfResClass = "${module.projectNamespace}.libraries.composedialogs.resources"
+}
 
 // ------------------------
 // Kotlin
@@ -79,6 +83,9 @@ kotlin {
         // ---------------------
 
         commonMain.dependencies {
+
+            implementation(libs.jetbrains.compose.components.resources)
+            implementation(libs.jetbrains.compose.ui.backhandler)
 
             api(project(":composestyled:core"))
 

@@ -19,8 +19,9 @@ import com.michaelflisar.composedialogs.dialogs.date.DateColor
 import com.michaelflisar.composedialogs.dialogs.date.DatePickerButtonType
 import com.michaelflisar.composedialogs.dialogs.date.DatePickerCellType
 import com.michaelflisar.composedialogs.dialogs.date.DatePickerIcon
+import com.michaelflisar.composedialogs.dialogs.date.DateRangePickerCellType
+import com.michaelflisar.composedialogs.dialogs.date.DateRangeUIProvider
 import com.michaelflisar.composedialogs.dialogs.date.DateTextStyle
-import com.michaelflisar.composedialogs.dialogs.date.DateUIProvider
 import com.michaelflisar.composestyled.StyledTheme
 import com.michaelflisar.composestyled.classes.CustomColors
 import com.michaelflisar.composestyled.tokens.LocalStyledContentColor
@@ -35,7 +36,7 @@ import com.michaelflisar.composestyled.ui.primitives.StyledText
 import com.michaelflisar.composestyled.ui.primitives.StyledVerticalDivider
 import kotlinx.datetime.LocalDate
 
-internal object DateUIProviderImpl : DateUIProvider {
+internal object DateUIProviderImpl : DateRangeUIProvider {
 
     @Composable
     override fun Text(
@@ -218,6 +219,50 @@ internal object DateUIProviderImpl : DateUIProvider {
                     }
                 }
             }
+        }
+    }
+
+    @Composable
+    override fun CalendarRangeCell(
+        date: LocalDate,
+        type: DateRangePickerCellType,
+        modifier: Modifier,
+        onClick: () -> Unit,
+    ) {
+        val isEndpoint = type.selectedStart || type.selectedEnd
+        val enabled = when (type) {
+            is DateRangePickerCellType.CurrentMonth -> type.enabled
+            is DateRangePickerCellType.OtherMonth -> false
+        }
+        val background = when {
+            isEndpoint -> StyledTheme.colorScheme.primary
+            type.inRange -> StyledTheme.colorScheme.primary.copy(alpha = 0.12f)
+            else -> Color.Transparent
+        }
+        val textColor = when {
+            isEndpoint -> StyledTheme.colorScheme.onPrimary
+            enabled -> StyledTheme.colorScheme.onSurface
+            else -> StyledTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+        }
+        val shape = StyledTheme.shapes.small
+
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = modifier
+                .clip(shape)
+                .background(background)
+                .border(
+                    width = if (type.today) 2.dp else 1.dp,
+                    color = if (type.today) {
+                        StyledTheme.colorScheme.primary
+                    } else {
+                        StyledTheme.colorScheme.outline
+                    },
+                    shape = shape,
+                )
+                .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier),
+        ) {
+            StyledText(date.day.toString(), color = textColor)
         }
     }
 

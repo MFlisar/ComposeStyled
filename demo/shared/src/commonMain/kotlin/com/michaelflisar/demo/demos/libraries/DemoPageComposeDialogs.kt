@@ -13,9 +13,14 @@ import androidx.compose.ui.Modifier
 import com.michaelflisar.composedialogs.dialogs.color.ColorPickerConfig
 import com.michaelflisar.composedialogs.dialogs.color.ColorPickerDefaults
 import com.michaelflisar.composedialogs.dialogs.date.DatePickerDefaults
+import com.michaelflisar.composedialogs.dialogs.date.DateRange
 import com.michaelflisar.composedialogs.dialogs.frequency.classes.Frequency
+import com.michaelflisar.composedialogs.styled.CalendarWeek
+import com.michaelflisar.composedialogs.styled.CalendarWeekDefaults
 import com.michaelflisar.composedialogs.styled.DialogColor
+import com.michaelflisar.composedialogs.styled.DialogCalendarWeek
 import com.michaelflisar.composedialogs.styled.DialogDate
+import com.michaelflisar.composedialogs.styled.DialogDateRange
 import com.michaelflisar.composedialogs.styled.DialogFrequency
 import com.michaelflisar.composedialogs.styled.DialogInfo
 import com.michaelflisar.composedialogs.styled.DialogInput
@@ -50,6 +55,8 @@ import kotlin.time.Clock
 internal fun DemoPageComposeDialogs(onBack: () -> Unit) {
     val colorDialog = rememberDialogState()
     val dateDialog = rememberDialogState()
+    val dateRangeDialog = rememberDialogState()
+    val calendarWeekDialog = rememberDialogState()
     val frequencyDialog = rememberDialogState()
     val timeDialog = rememberDialogState()
     val infoDialog = rememberDialogState()
@@ -61,6 +68,17 @@ internal fun DemoPageComposeDialogs(onBack: () -> Unit) {
     val initialColor = StyledTheme.colorScheme.primary
     val selectedColor = remember { mutableStateOf(initialColor) }
     val selectedDate = remember { mutableStateOf(LocalDate(2026, 11, 7)) }
+    val selectedDateRange = remember {
+        mutableStateOf(
+            DateRange(
+                start = LocalDate(2026, 11, 1),
+                end = LocalDate(2026, 11, 7),
+            ),
+        )
+    }
+    val selectedWeek = remember {
+        mutableStateOf(CalendarWeek.from(LocalDate(2026, 11, 7)))
+    }
     val dateValidator = rememberValidator(selectedDate.value) { date ->
         if (date != null &&
             date > Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
@@ -98,6 +116,7 @@ internal fun DemoPageComposeDialogs(onBack: () -> Unit) {
         else -> StyledDialog.Style.Dialog()
     }
     val datePickerConfig = DatePickerDefaults.config()
+    val calendarWeekConfig = CalendarWeekDefaults.config()
 
     val scaffoldColor = StyledTheme.colorScheme.surface
     val topBarColor = StyledTheme.colorScheme.primary
@@ -138,6 +157,12 @@ internal fun DemoPageComposeDialogs(onBack: () -> Unit) {
             ) {
                 StyledButton(onClick = colorDialog::show) { StyledText("Color picker") }
                 StyledButton(onClick = dateDialog::show) { StyledText("Date picker") }
+                StyledButton(onClick = dateRangeDialog::show) {
+                    StyledText("Date range picker")
+                }
+                StyledButton(onClick = calendarWeekDialog::show) {
+                    StyledText("Calendar week picker")
+                }
                 StyledButton(onClick = frequencyDialog::show) { StyledText("Frequency picker") }
                 StyledButton(onClick = timeDialog::show) { StyledText("Time picker") }
                 StyledButton(onClick = infoDialog::show) { StyledText("Info") }
@@ -149,6 +174,14 @@ internal fun DemoPageComposeDialogs(onBack: () -> Unit) {
             }
             StyledText("Selected color: ${selectedColor.value}")
             StyledText("Selected date: ${selectedDate.value}")
+            StyledText(
+                "Selected date range: ${selectedDateRange.value.start ?: "..."} - " +
+                    (selectedDateRange.value.end ?: "..."),
+            )
+            StyledText(
+                "Selected calendar week: ${selectedWeek.value.year}-W" +
+                    selectedWeek.value.weekNumber.toString().padStart(2, '0'),
+            )
             StyledText("Selected time: ${selectedTime.value}")
             StyledText(
                 "Selected frequency: ${selectedFrequency.value.type}, every " +
@@ -173,6 +206,22 @@ internal fun DemoPageComposeDialogs(onBack: () -> Unit) {
         validator = dateValidator,
         style = dialogStyle,
         title = { StyledText("Choose a date") },
+        buttons = doneButton(),
+    )
+    DialogDateRange(
+        state = dateRangeDialog,
+        dateRange = selectedDateRange,
+        config = datePickerConfig,
+        style = dialogStyle,
+        title = { StyledText("Choose a date range") },
+        buttons = doneButton(),
+    )
+    DialogCalendarWeek(
+        state = calendarWeekDialog,
+        week = selectedWeek,
+        config = calendarWeekConfig,
+        style = dialogStyle,
+        title = { StyledText("Choose a calendar week") },
         buttons = doneButton(),
     )
     DialogFrequency(

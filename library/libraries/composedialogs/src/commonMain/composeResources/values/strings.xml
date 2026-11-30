@@ -1,0 +1,6 @@
+<resources>
+    <!-- Calendar week picker -->
+    <string name="composedialogs_calendar_week_label">W</string>
+    <string name="composedialogs_calendar_week_previous_year">Previous year</string>
+    <string name="composedialogs_calendar_week_next_year">Next year</string>
+</resources>

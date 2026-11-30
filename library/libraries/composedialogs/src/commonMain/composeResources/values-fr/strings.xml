@@ -1,0 +1,6 @@
+<resources>
+    <!-- Calendar week picker -->
+    <string name="composedialogs_calendar_week_label">Sem.</string>
+    <string name="composedialogs_calendar_week_previous_year">Année précédente</string>
+    <string name="composedialogs_calendar_week_next_year">Année suivante</string>
+</resources>
