@@ -1,8 +1,11 @@
 package com.michaelflisar.composestyled.ui.components
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -15,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.michaelflisar.composestyled.classes.ColorToken
 import com.michaelflisar.composestyled.classes.CustomColors
 import com.michaelflisar.composestyled.classes.asColorToken
+import com.michaelflisar.composestyled.StyledTheme
 import com.michaelflisar.composestyled.registry.LocalStyledRegistry
 import com.michaelflisar.composestyled.registry.StyledComponent
 import com.michaelflisar.composestyled.registry.StyledComponentWithDefaults
@@ -77,7 +81,7 @@ object StyledCard {
             onClick: (() -> Unit)?,
             enabled: Boolean,
             interactionSource: MutableInteractionSource?,
-            content: @Composable () -> Unit,
+            content: @Composable ColumnScope.() -> Unit,
         )
     }
 }
@@ -129,7 +133,7 @@ fun StyledCard(
     applyContentPadding: Boolean = true,
     interactionSource: MutableInteractionSource? = null,
     variant: StyledCard.Variant = StyledCard.Variant.Auto,
-    content: @Composable () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     StyledCardImpl(
         variant = variant,
@@ -156,7 +160,7 @@ fun StyledOutlinedCard(
     enabled: Boolean = true,
     applyContentPadding: Boolean = true,
     interactionSource: MutableInteractionSource? = null,
-    content: @Composable () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     StyledCardImpl(
         variant = StyledCard.Variant.Outlined,
@@ -187,8 +191,19 @@ private fun StyledCardImpl(
     enabled: Boolean,
     applyContentPadding: Boolean,
     interactionSource: MutableInteractionSource?,
-    content: @Composable () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
+    val minimumHeightModifier = if (onClick != null) {
+        Modifier.heightIn(min = StyledTheme.sizes.minimumInteractiveSize)
+    } else {
+        Modifier
+    }
+    val contentModifier = if (applyContentPadding) {
+        minimumHeightModifier.padding(contentPadding)
+    } else {
+        minimumHeightModifier
+    }
+
     LocalStyledRegistry.current[StyledCard.Key].Render(
         variant = variant,
         modifier = modifier,
@@ -198,10 +213,13 @@ private fun StyledCardImpl(
         enabled = enabled,
         interactionSource = interactionSource,
     ) {
-        Box(
-            modifier = if (applyContentPadding) Modifier.padding(contentPadding)
-                else Modifier,
-            propagateMinConstraints = true,
+        Column(
+            modifier = contentModifier,
+            verticalArrangement = if (onClick != null) {
+                Arrangement.Center
+            } else {
+                Arrangement.Top
+            },
         ) {
             content()
         }

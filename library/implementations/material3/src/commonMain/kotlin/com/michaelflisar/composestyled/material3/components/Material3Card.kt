@@ -67,7 +67,7 @@ class Material3Card internal constructor(
         onClick: (() -> Unit)?,
         enabled: Boolean,
         interactionSource: MutableInteractionSource?,
-        content: @Composable () -> Unit,
+        content: @Composable ColumnScope.() -> Unit,
     ) {
         val mapped = variantMapping(variant)
         val filledBackground = customization?.colors?.filledBackground?.resolve()
@@ -109,7 +109,9 @@ class Material3Card internal constructor(
             Variant.Outlined -> CardDefaults.outlinedCardElevation()
         }
         val cardContent: @Composable ColumnScope.() -> Unit = {
-            ProvideStyledLocals(contentColor = contentColor, content = content)
+            ProvideStyledLocals(contentColor = contentColor) {
+                content()
+            }
         }
         // A custom border is supported by Card; retain the mapped colors and elevation.
 

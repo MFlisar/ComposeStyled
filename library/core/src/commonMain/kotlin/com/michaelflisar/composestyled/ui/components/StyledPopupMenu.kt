@@ -69,7 +69,6 @@ object StyledPopupMenu {
             get() = Key
 
         @Composable
-        @OptIn(InternalComposeStyledApi::class)
         fun Render(
             expanded: Boolean,
             onDismissRequest: () -> Unit,
@@ -169,7 +168,7 @@ object StyledPopupMenu {
 
 object StyledPopupMenuDefaults {
     val maxWidth: Dp = 280.dp
-    val maxHeight: Dp = 320.dp
+    val maxHeight: Dp = 10_000.dp
     val shadowElevation: Dp = 8.dp
     val offset: DpOffset = DpOffset(0.dp, 0.dp)
     val border: BorderStroke? = null

@@ -93,8 +93,10 @@ use `End` to align the popup container's logical end edge with the anchor. This
 only controls the popup's position relative to its anchor; option content keeps
 its normal item layout and alignment. A positive horizontal offset moves toward
 logical `End` in both layout directions.
-`popupMaxHeight` defaults to `320.dp`; the title, filter and multi-selection
-actions remain pinned above the scrollable options.
+`popupMaxHeight` defaults to `10_000.dp`, allowing the popup to use the
+available height; placement constrains it to the space above or below the
+anchor. The title, filter and multi-selection actions remain pinned above the
+scrollable options.
 
 Popups prefer the selected horizontal alignment, fall back to the opposite edge
 when needed, and clamp to the window if neither edge fits. They prefer opening

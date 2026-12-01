@@ -65,7 +65,7 @@ internal object ColorUIProviderImpl : ColorUIProvider {
     override fun Card(modifier: Modifier, content: @Composable () -> Unit) {
         StyledCard(
             modifier = modifier,
-            content = content,
+            content = { content() },
             applyContentPadding = false
         )
     }

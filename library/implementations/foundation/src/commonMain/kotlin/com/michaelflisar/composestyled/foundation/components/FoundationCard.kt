@@ -4,7 +4,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,7 +27,7 @@ fun FoundationCard(
     onClick: (() -> Unit)?,
     enabled: Boolean,
     interactionSource: MutableInteractionSource?,
-    content: @Composable () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     StyledSurface(
         modifier = modifier,
@@ -36,7 +37,7 @@ fun FoundationCard(
         shadowElevation = shadowElevation,
         border = border,
     ) {
-        Box(
+        Column(
             modifier = if (onClick != null) Modifier.clickable(
                 interactionSource = interactionSource,
                 indication = LocalIndication.current,
@@ -44,7 +45,6 @@ fun FoundationCard(
                 role = Role.Button,
                 onClick = onClick,
             ) else Modifier,
-            propagateMinConstraints = true,
         ) {
             content()
         }

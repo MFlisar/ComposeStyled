@@ -2,6 +2,7 @@ package com.michaelflisar.composestyled.fluent2.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -62,7 +63,7 @@ class Fluent2Card internal constructor(
         onClick: (() -> Unit)?,
         enabled: Boolean,
         interactionSource: MutableInteractionSource?,
-        content: @Composable () -> Unit,
+        content: @Composable ColumnScope.() -> Unit,
     ) {
         val mappedVariant = variantMapping(variant)
         val colors = StyledTheme.colorScheme

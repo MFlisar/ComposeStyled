@@ -1,11 +1,13 @@
 package com.michaelflisar.demo.demos.showcase.areas
 
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.michaelflisar.composestyled.StyledTheme
@@ -49,6 +51,16 @@ internal fun DemoCard(baseId: Int, expandState: ExpandState) {
             ) {
                 StyledText("Disabled ${variant.name} card")
             }
+        }
+        StyledCard(
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(0.dp),
+            onClick = {},
+        ) {
+            StyledText(
+                "Clickable card minimum height",
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+            )
         }
         SubTitle("Cards with Customization")
         StyledCard(
@@ -101,7 +113,7 @@ private fun CardForVariant(
     onClick: (() -> Unit)? = null,
     enabled: Boolean = true,
     applyContentPadding: Boolean = true,
-    content: @Composable () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     StyledCard(
         modifier = modifier,

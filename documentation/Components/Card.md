@@ -20,7 +20,12 @@ The `colors` argument is optional, so border and/or elevation can be customized
 without overriding colors. A customized border defaults to `1.dp`; override it
 with `borderThickness`. An optional `onClick`
 enables button semantics, keyboard activation and an interaction source;
-`enabled = false` disables the action. Filled styles use
+`enabled = false` disables the action. Clickable cards apply the active theme's
+minimum interactive height to the visible card surface. The content slot is a
+`ColumnScope`, so children are arranged vertically and can use column-scoped
+modifiers such as `Modifier.align`. Clickable cards center their content when
+there is extra vertical space; non-clickable cards keep the default top
+alignment. Filled styles use
 `CustomColors.filledBackground` and `CustomColors.filledForeground`; outlined
 styles use `textForeground` and the optional border color. Elevation is part of
 customization because it is style-specific: Material 3 uses a supplied
