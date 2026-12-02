@@ -14,6 +14,7 @@ import com.michaelflisar.composestyled.classes.toIconComposable
 import com.michaelflisar.composestyled.onColorByContrastRatio
 import com.michaelflisar.composestyled.ui.components.StyledButton
 import com.michaelflisar.composestyled.ui.components.StyledButtonDefaults
+import com.michaelflisar.composestyled.ui.components.StyledClickable
 import com.michaelflisar.composestyled.ui.components.StyledIcon
 import com.michaelflisar.composestyled.ui.components.StyledIconButton
 import com.michaelflisar.composestyled.ui.components.StyledIconButtonDefaults
@@ -53,6 +54,24 @@ internal fun DemoButtons(
                     )
                     StyledText("${it.name} Button")
                 }
+            }
+        }
+
+        SubTitle("Custom Clickable")
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium),
+            verticalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium),
+        ) {
+            StyledClickable(
+                onClick = { showMessage("Default clickable clicked") },
+            ) {
+                StyledText("Theme minimum")
+            }
+            StyledClickable(
+                onClick = { showMessage("Custom minimum clickable clicked") },
+                minHeight = 64.dp,
+            ) {
+                StyledText("64 dp minimum")
             }
         }
 

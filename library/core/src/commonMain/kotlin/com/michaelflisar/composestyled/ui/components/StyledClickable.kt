@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.Dp
 import com.michaelflisar.composestyled.registry.LocalStyledRegistry
 import com.michaelflisar.composestyled.registry.StyledComponent
 import com.michaelflisar.composestyled.registry.StyledComponentWithDefaults
@@ -29,6 +30,7 @@ object StyledClickable {
     data class Defaults(
         val shape: Shape,
         val contentPadding: PaddingValues,
+        val minHeight: Dp,
     )
 
     // -------------
@@ -50,6 +52,7 @@ object StyledClickable {
             interactionSource: MutableInteractionSource?,
             shape: Shape,
             contentPadding: PaddingValues,
+            minHeight: Dp,
             content: @Composable RowScope.() -> Unit,
         )
     }
@@ -66,6 +69,9 @@ object StyledClickableDefaults {
 
     val contentPadding: PaddingValues
         @Composable get() = LocalStyledRegistry.current[StyledClickable.DefaultsKey].contentPadding
+
+    val minHeight: Dp
+        @Composable get() = LocalStyledRegistry.current[StyledClickable.DefaultsKey].minHeight
 }
 
 // -------------------------
@@ -82,6 +88,7 @@ fun StyledClickable(
     // defaults / customisation
     shape: Shape = StyledClickableDefaults.shape,
     contentPadding: PaddingValues = StyledClickableDefaults.contentPadding,
+    minHeight: Dp = StyledClickableDefaults.minHeight,
     // content
     content: @Composable RowScope.() -> Unit,
 ) {
@@ -92,6 +99,7 @@ fun StyledClickable(
         interactionSource = interactionSource,
         shape = shape,
         contentPadding = contentPadding,
+        minHeight = minHeight,
         content = content,
     )
 }

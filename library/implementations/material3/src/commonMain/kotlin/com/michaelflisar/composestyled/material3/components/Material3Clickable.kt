@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.michaelflisar.composestyled.ui.components.StyledClickable
 
@@ -26,6 +27,7 @@ class Material3Clickable internal constructor() : StyledClickable.Implementation
         @Composable get() = StyledClickable.Defaults(
             shape = RoundedCornerShape(percent = 50),
             contentPadding = ButtonDefaults.TextButtonContentPadding,
+            minHeight = ButtonDefaults.MinHeight,
         )
 
     companion object {
@@ -48,11 +50,12 @@ class Material3Clickable internal constructor() : StyledClickable.Implementation
         interactionSource: MutableInteractionSource?,
         shape: Shape,
         contentPadding: PaddingValues,
+        minHeight: Dp,
         content: @Composable RowScope.() -> Unit,
     ) {
         Row(
             modifier = modifier
-                .heightIn(min = ButtonDefaults.MinHeight)
+                .heightIn(min = minHeight)
                 .clip(shape)
                 .clickable(
                     interactionSource = interactionSource,

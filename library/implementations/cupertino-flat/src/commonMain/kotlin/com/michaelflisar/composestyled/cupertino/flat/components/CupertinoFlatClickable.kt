@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.michaelflisar.composestyled.StyledTheme
 import com.michaelflisar.composestyled.ui.components.StyledClickable
@@ -35,6 +36,7 @@ class CupertinoFlatClickable internal constructor() : StyledClickable.Implementa
         @Composable get() = StyledClickable.Defaults(
             shape = RoundedCornerShape(8.dp),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+            minHeight = maxOf(44.dp, StyledTheme.sizes.minimumInteractiveSize),
         )
 
     companion object {
@@ -57,6 +59,7 @@ class CupertinoFlatClickable internal constructor() : StyledClickable.Implementa
         interactionSource: MutableInteractionSource?,
         shape: Shape,
         contentPadding: PaddingValues,
+        minHeight: Dp,
         content: @Composable RowScope.() -> Unit,
     ) {
         val source = interactionSource ?: remember { MutableInteractionSource() }
@@ -73,7 +76,7 @@ class CupertinoFlatClickable internal constructor() : StyledClickable.Implementa
 
         Row(
             modifier = modifier
-                .heightIn(min = maxOf(44.dp, StyledTheme.sizes.minimumInteractiveSize))
+                .heightIn(min = minHeight)
                 .clip(shape)
                 .clickable(
                     interactionSource = source,

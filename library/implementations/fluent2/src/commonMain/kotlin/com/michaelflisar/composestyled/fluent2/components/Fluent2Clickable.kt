@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.michaelflisar.composestyled.StyledTheme
 import com.michaelflisar.composestyled.fluent2.FluentButtonColors
@@ -38,6 +39,7 @@ class Fluent2Clickable internal constructor() : StyledClickable.Implementation {
         @Composable get() = StyledClickable.Defaults(
             shape = RoundedCornerShape(4.dp),
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+            minHeight = maxOf(32.dp, StyledTheme.sizes.minimumInteractiveSize),
         )
 
     companion object {
@@ -60,6 +62,7 @@ class Fluent2Clickable internal constructor() : StyledClickable.Implementation {
         interactionSource: MutableInteractionSource?,
         shape: Shape,
         contentPadding: PaddingValues,
+        minHeight: Dp,
         content: @Composable RowScope.() -> Unit,
     ) {
         val source = interactionSource ?: remember { MutableInteractionSource() }
@@ -87,7 +90,7 @@ class Fluent2Clickable internal constructor() : StyledClickable.Implementation {
 
         Row(
             modifier = modifier
-                .heightIn(min = maxOf(32.dp, StyledTheme.sizes.minimumInteractiveSize))
+                .heightIn(min = minHeight)
                 .hoverable(interactionSource = source, enabled = enabled)
                 .clickable(
                     interactionSource = source,
