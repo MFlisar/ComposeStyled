@@ -204,7 +204,10 @@ class Material3Input internal constructor(
                         )
                         .defaultMinSize(
                             minWidth = OutlinedTextFieldDefaults.MinWidth,
-                            minHeight = OutlinedTextFieldDefaults.MinHeight,
+                            minHeight = maxOf(
+                                OutlinedTextFieldDefaults.MinHeight,
+                                StyledTheme.sizes.minimumInteractiveSize,
+                            ),
                         ),
                     enabled = enabled && interactionEnabled,
                     readOnly = readOnly,
@@ -304,7 +307,10 @@ class Material3Input internal constructor(
                     onValueChange = onValueChange,
                     modifier = fieldModifier.defaultMinSize(
                         minWidth = TextFieldDefaults.MinWidth,
-                        minHeight = TextFieldDefaults.MinHeight,
+                        minHeight = maxOf(
+                            TextFieldDefaults.MinHeight,
+                            StyledTheme.sizes.minimumInteractiveSize,
+                        ),
                     ),
                     enabled = enabled && interactionEnabled,
                     readOnly = readOnly,

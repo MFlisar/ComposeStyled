@@ -59,6 +59,7 @@ class Material3ListItem internal constructor() : StyledListItem.Implementation {
         actions: (@Composable RowScope.() -> Unit)?,
         content: StyledListItem.Content,
     ) {
+        val effectiveMinHeight = maxOf(minHeight, StyledTheme.sizes.minimumInteractiveSize)
         val semantic = content as? StyledListItem.Content.Semantic
         // The native API has fixed padding and slot spacing; custom layout values use the shared layout.
         val nativeContent: (@Composable (Modifier, Color, Color) -> Unit)? =
@@ -68,7 +69,7 @@ class Material3ListItem internal constructor() : StyledListItem.Implementation {
             ) {
                 { bodyModifier, foreground, secondary ->
                     ListItem(
-                        modifier = bodyModifier.heightIn(min = minHeight),
+                        modifier = bodyModifier.heightIn(min = effectiveMinHeight),
                         headlineContent = {
                             ProvideStyledLocals(
                                 contentColor = foreground,
@@ -119,7 +120,7 @@ class Material3ListItem internal constructor() : StyledListItem.Implementation {
             enabled = enabled,
             interactionSource = interactionSource,
             shape = shape,
-            minHeight = minHeight,
+            minHeight = effectiveMinHeight,
             twoLineMinHeight = 72.dp,
             threeLineMinHeight = 88.dp,
             contentPadding = contentPadding,

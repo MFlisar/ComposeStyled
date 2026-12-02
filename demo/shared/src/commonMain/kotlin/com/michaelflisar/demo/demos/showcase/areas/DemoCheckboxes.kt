@@ -2,14 +2,19 @@ package com.michaelflisar.demo.demos.showcase.areas
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import com.michaelflisar.composestyled.StyledTheme
+import com.michaelflisar.composestyled.material3.rememberMaterial3ThemeProvider
 import com.michaelflisar.composestyled.ui.components.StyledCheckbox
 import com.michaelflisar.composestyled.ui.components.StyledToggleBehavior
 import com.michaelflisar.composestyled.ui.components.StyledToggleLabelArrangement
@@ -25,6 +30,7 @@ internal fun DemoCheckboxes(baseId: Int, expandState: ExpandState) {
     val controlOnlyChecked = rememberSaveable { mutableStateOf(false) }
     val reversedLabelChecked = rememberSaveable { mutableStateOf(false) }
     val customChecked = rememberSaveable { mutableStateOf(true) }
+    val smallTargetChecked = rememberSaveable { mutableStateOf(false) }
     RegionContainer(
         title = "Checkboxes",
         id = baseId + 1,
@@ -55,6 +61,24 @@ internal fun DemoCheckboxes(baseId: Int, expandState: ExpandState) {
                 label = { StyledText("Label before checkbox") },
             )
             StyledText("Checked: ${checked.value}; control only: ${controlOnlyChecked.value}")
+        }
+        SubTitle("Small Material 3 Interactive Target")
+        StyledTheme(
+            platform = StyledTheme.platform,
+            provider = rememberMaterial3ThemeProvider(),
+            sizes = StyledTheme.sizes.copy(minimumInteractiveSize = 24.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(StyledTheme.spacing.small),
+            ) {
+                StyledCheckbox(
+                    checked = smallTargetChecked,
+                    clickBehavior = StyledToggleBehavior.ControlOnly,
+                )
+                StyledText("24 dp minimum interactive size")
+            }
         }
         SubTitle("Disabled Checkboxes")
         FlowRow(

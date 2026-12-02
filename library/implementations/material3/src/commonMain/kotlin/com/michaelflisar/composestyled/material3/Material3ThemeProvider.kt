@@ -1,12 +1,14 @@
 package com.michaelflisar.composestyled.material3
 
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import com.michaelflisar.composestyled.StyledTheme
@@ -91,7 +93,12 @@ class Material3ThemeProvider internal constructor(
             shapes = shapes,
             typography = typography,
             colorScheme = colorScheme,
-            content = content,
+            content = {
+                CompositionLocalProvider(
+                    LocalMinimumInteractiveComponentSize provides StyledTheme.sizes.minimumInteractiveSize,
+                    content = content,
+                )
+            },
         )
     }
 
@@ -107,8 +114,11 @@ class Material3ThemeProvider internal constructor(
  *
  * Target: Mobile devices (Android)
  *
- * <b>ATTENTION</b>: M3 compenents are not designed to be desktop devices, their target are mobile / touch devices.
- * Therefore the M3 implementation does not fully support [com.michaelflisar.composestyled.tokens.StyledSizes], [com.michaelflisar.composestyled.tokens.StyledSpacing] and [com.michaelflisar.composestyled.tokens.StyledPadding] and will ignore them in most cases.
+ * <b>ATTENTION</b>: M3 components are not designed for desktop devices; their target is mobile / touch devices.
+ * The minimum interactive size is applied to native M3 interactive components, while their intrinsic component sizes
+ * may still be larger. The M3 implementation does not fully support [com.michaelflisar.composestyled.tokens.StyledSizes],
+ * [com.michaelflisar.composestyled.tokens.StyledSpacing] and [com.michaelflisar.composestyled.tokens.StyledPadding]
+ * and will ignore them in most cases.
  * BUT the default values of [StyledSizes], [StyledSpacing] and [StyledPadding] are set to the M3 defaults,
  * so that all components will look like M3 components
  *

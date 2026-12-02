@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.michaelflisar.composestyled.StyledTheme
 import com.michaelflisar.composestyled.ui.components.StyledClickable
 
 class Material3Clickable internal constructor() : StyledClickable.Implementation {
@@ -55,7 +56,7 @@ class Material3Clickable internal constructor() : StyledClickable.Implementation
     ) {
         Row(
             modifier = modifier
-                .heightIn(min = minHeight)
+                .heightIn(min = maxOf(minHeight, StyledTheme.sizes.minimumInteractiveSize))
                 .clip(shape)
                 .clickable(
                     interactionSource = interactionSource,

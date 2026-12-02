@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.michaelflisar.composestyled.StyledTheme
 import com.michaelflisar.composestyled.ui.components.StyledPopupMenuItemRenderer
 import com.michaelflisar.composestyled.ui.components.StyledMenuItemColors
@@ -30,7 +29,7 @@ class Material3DropdownMenu internal constructor() : StyledPopupMenuItemRenderer
 
     override val defaults: StyledPopupMenuItemRenderer.Defaults
         @Composable get() = StyledPopupMenuItemRenderer.Defaults(
-            minHeight = 48.dp,
+            minHeight = StyledTheme.sizes.minimumInteractiveSize,
             itemPadding = PaddingValues(horizontal = StyledTheme.padding.small),
             itemShape = StyledTheme.shapes.small,
         )
@@ -61,6 +60,7 @@ class Material3DropdownMenu internal constructor() : StyledPopupMenuItemRenderer
         horizontalArrangement: Arrangement.Horizontal,
         verticalAlignment: Alignment.Vertical,
     ) {
+        val effectiveMinHeight = maxOf(minHeight, StyledTheme.sizes.minimumInteractiveSize)
         val effectiveEnabled = enabled && onClick != null
         val renderColors = if (enabled && onClick == null) {
             colors.copy(
@@ -71,7 +71,9 @@ class Material3DropdownMenu internal constructor() : StyledPopupMenuItemRenderer
         } else {
             colors
         }
-        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides minHeight) {
+        CompositionLocalProvider(
+            LocalMinimumInteractiveComponentSize provides effectiveMinHeight,
+        ) {
             DropdownMenuItem(
                 text = {
                     ProvideStyledLocals(
@@ -88,7 +90,7 @@ class Material3DropdownMenu internal constructor() : StyledPopupMenuItemRenderer
                 },
                 onClick = onClick ?: {},
                 modifier = modifier
-                    .heightIn(min = minHeight)
+                    .heightIn(min = effectiveMinHeight)
                     .padding(itemPadding)
                     .clip(shape),
                 enabled = effectiveEnabled,
@@ -122,7 +124,10 @@ class Material3DropdownMenu internal constructor() : StyledPopupMenuItemRenderer
         itemPadding: PaddingValues,
         minHeight: Dp,
     ) {
-        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides minHeight) {
+        val effectiveMinHeight = maxOf(minHeight, StyledTheme.sizes.minimumInteractiveSize)
+        CompositionLocalProvider(
+            LocalMinimumInteractiveComponentSize provides effectiveMinHeight,
+        ) {
             DropdownMenuItem(
                 text = {
                     ProvideStyledLocals(
@@ -133,7 +138,7 @@ class Material3DropdownMenu internal constructor() : StyledPopupMenuItemRenderer
                 },
                 onClick = onClick,
                 modifier = modifier
-                    .heightIn(min = minHeight)
+                    .heightIn(min = effectiveMinHeight)
                     .padding(itemPadding)
                     .clip(shape),
                 leadingIcon = leadingIcon?.let { slot ->

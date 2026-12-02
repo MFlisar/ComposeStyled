@@ -1,11 +1,24 @@
 package com.michaelflisar.composestyled
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalWindowInfo
+import com.michaelflisar.composestyled.tokens.StyledDisabledAlphaFactors
 import com.michaelflisar.composestyled.runtime.InternalComposeStyledApi
+
+/**
+ * Applies the theme's disabled alpha factor when disabled, defaulting to the content factor.
+ */
+@Composable
+@ReadOnlyComposable
+fun Color.withDisabledAlpha(
+    enabled: Boolean = false,
+    disabledAlphaFactors: StyledDisabledAlphaFactors = StyledTheme.colorScheme.disabledAlphaFactors,
+    type: StyledDisabledAlphaFactors.Type = StyledDisabledAlphaFactors.Type.Content,
+): Color = if (enabled) this else copy(alpha = disabledAlphaFactors.get(type))
 
 /** Whether this color's relative luminance is at most 50%. */
 val Color.isDark

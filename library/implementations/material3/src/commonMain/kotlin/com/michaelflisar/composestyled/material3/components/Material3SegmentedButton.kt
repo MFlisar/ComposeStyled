@@ -14,7 +14,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.unit.dp
 import com.michaelflisar.composestyled.StyledTheme
 import com.michaelflisar.composestyled.material3.ProvideStyledLocals
 import com.michaelflisar.composestyled.runtime.InternalComposeStyledApi
@@ -65,8 +64,7 @@ class Material3SegmentedButton internal constructor() : StyledSegmentedButtonApi
         }
         val border = SegmentedButtonDefaults.borderStroke(borderColor, borderThickness)
         CompositionLocalProvider(
-            LocalMinimumInteractiveComponentSize provides
-                if (isVerticalGroup) 0.dp else LocalMinimumInteractiveComponentSize.current,
+            LocalMinimumInteractiveComponentSize provides StyledTheme.sizes.minimumInteractiveSize,
         ) {
             if (multiSelect) {
                 MultiChoiceSegmentedButtonRow(modifier = modifier, space = borderThickness) {

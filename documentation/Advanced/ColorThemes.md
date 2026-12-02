@@ -148,3 +148,14 @@ with a `4.5:1` contrast floor when the original color pair allows it. In
 Material 3, surface container definitions use `onSurfaceVariant` as their
 supporting foreground. `StyledTheme.contentColorFor(backgroundColor)` remains
 the lookup for the standard foreground color.
+
+Use `Color.withDisabledAlpha()` to apply a disabled alpha from the current
+theme's `StyledDisabledAlphaFactors` from a composable context. It defaults to
+`enabled = false` and the `Content` factor; pass `enabled` for stateful colors,
+select `Default` and `Outline` for other color roles, or pass explicit
+`disabledAlphaFactors`. When enabled, it returns the original color unchanged;
+when disabled, it copies the color with the selected factor as its alpha.
+
+```kotlin
+val tint = StyledTheme.colorScheme.error.withDisabledAlpha(enabled)
+```
