@@ -30,7 +30,8 @@ fun Modifier.minimumInteractiveSize(small: Boolean = false) = this.then(
         )
 )
 
-internal val LocalStyledSizes = staticCompositionLocalOf<StyledSizes> {
+/** The component sizes currently provided by the active Styled theme. */
+val LocalStyledSizes = staticCompositionLocalOf<StyledSizes> {
     throw StyledLocalMissingException(
         "LocalStyledSizes"
     )

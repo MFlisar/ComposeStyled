@@ -13,5 +13,6 @@ data class StyledSpacing(
     val large: Dp,
 )
 
-internal val LocalStyledSpacing =
+/** The spacing scale currently provided by the active Styled theme. */
+val LocalStyledSpacing =
     staticCompositionLocalOf<StyledSpacing> { throw StyledLocalMissingException("LocalStyledSpacing") }

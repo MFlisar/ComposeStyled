@@ -56,5 +56,6 @@ data class StyledTypography(
     }
 }
 
-internal val LocalStyledTypography =
+/** The typography currently provided by the active Styled theme. */
+val LocalStyledTypography =
     staticCompositionLocalOf<StyledTypography> { throw StyledLocalMissingException("LocalStyledTypography") }

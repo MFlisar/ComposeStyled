@@ -32,5 +32,6 @@ data class StyledShapes(
     }
 }
 
-internal val LocalStyledShapes =
+/** The shapes currently provided by the active Styled theme. */
+val LocalStyledShapes =
     staticCompositionLocalOf<StyledShapes> { throw StyledLocalMissingException("LocalStyledShapes") }

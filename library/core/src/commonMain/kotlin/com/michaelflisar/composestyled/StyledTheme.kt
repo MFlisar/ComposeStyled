@@ -280,7 +280,8 @@ private fun ProvideFloatingHostIfMissing(content: @Composable () -> Unit) {
     }
 }
 
-internal val LocalStyledBehavior = staticCompositionLocalOf<StyledTheme.Behavior> {
+/** The behavior settings currently provided by the active Styled theme. */
+val LocalStyledBehavior = staticCompositionLocalOf<StyledTheme.Behavior> {
     throw StyledLocalMissingException("LocalStyledBehavior")
 }
 

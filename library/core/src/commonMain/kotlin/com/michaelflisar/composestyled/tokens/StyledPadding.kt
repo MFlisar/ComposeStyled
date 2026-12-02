@@ -22,4 +22,5 @@ data class StyledPadding(
     val content: PaddingValues
 )
 
-internal val LocalStyledPadding = staticCompositionLocalOf<StyledPadding> { throw StyledLocalMissingException("LocalStyledPadding") }
+/** The padding scale currently provided by the active Styled theme. */
+val LocalStyledPadding = staticCompositionLocalOf<StyledPadding> { throw StyledLocalMissingException("LocalStyledPadding") }

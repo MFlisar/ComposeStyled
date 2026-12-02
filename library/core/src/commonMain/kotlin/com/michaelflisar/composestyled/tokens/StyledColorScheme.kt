@@ -190,5 +190,6 @@ private fun supportingColor(containerColor: Color, contentColor: Color): Color {
 }
 
 
-internal val LocalStyledColorScheme =
+/** The color scheme currently provided by the active Styled theme. */
+val LocalStyledColorScheme =
     staticCompositionLocalOf<StyledColorScheme> { throw StyledLocalMissingException("LocalStyledColorScheme") }
