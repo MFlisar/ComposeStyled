@@ -37,8 +37,12 @@ change as the swipe advances.
 Setting `revealBackgroundColor` to `Color.Transparent` exposes whatever is
 behind the swipe box; `backgroundColor` is painted only on the moving
 foreground.
-`contentPadding` defaults to the theme's medium padding and applies to both the
-foreground and swipe slot.
+`contentPadding` defaults to the theme's medium padding and insets the
+foreground content. `actionContentPadding` insets the revealed action content
+and independently defaults to the theme's medium padding, so overriding
+`contentPadding` does not change the action's inset.
+During a drag, the box cannot move toward a side without an enabled action and
+an `onSwipe` callback, even if the drag started toward an available action.
 `contentAlignment` aligns the foreground and determines the revealed slot's
 vertical alignment; the revealed content is placed against the exposed logical
 edge (`Start` or `End`), following the current layout direction.

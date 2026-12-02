@@ -156,6 +156,7 @@ fun StyledSwipeToActionBox(
     revealBackgroundColor: Color = backgroundColor,
     revealContentColor: Color = contentColor,
     contentPadding: PaddingValues = StyledSwipeActionsDefaults.contentPadding,
+    actionContentPadding: PaddingValues = StyledSwipeActionsDefaults.contentPadding,
     contentAlignment: Alignment = StyledSwipeActionsDefaults.contentAlignment,
     overscrollBehavior: StyledSwipeOverscrollBehavior = StyledSwipeActionsDefaults.overscrollBehavior,
     content: @Composable () -> Unit,
@@ -223,36 +224,61 @@ fun StyledSwipeToActionBox(
 
                     if (drag != null) {
                         val direction = swipeActionSideForOffset(overSlop, layoutDirection)
-                        val actionAvailable = when (direction) {
-                            StyledSwipeActionSide.Start ->
-                                currentActionFromStart.value?.enabled == true
-                            StyledSwipeActionSide.End ->
-                                currentActionFromEnd.value?.enabled == true
-                            null -> false
-                        } &&
-                            currentOnSwipe.value != null
+                        fun isActionAvailable(side: StyledSwipeActionSide): Boolean {
+                            val actionEnabled = when (side) {
+                                StyledSwipeActionSide.Start ->
+                                    currentActionFromStart.value?.enabled == true
+                                StyledSwipeActionSide.End ->
+                                    currentActionFromEnd.value?.enabled == true
+                            }
+                            return actionEnabled && currentOnSwipe.value != null
+                        }
+
+                        val actionAvailable = direction != null && isActionAvailable(direction)
 
                         if (actionAvailable) {
                             settleJob.value?.cancel()
                             var rawOffsetX = offsetX
+                            val positiveSide = if (layoutDirection == LayoutDirection.Ltr) {
+                                StyledSwipeActionSide.Start
+                            } else {
+                                StyledSwipeActionSide.End
+                            }
+                            val negativeSide = if (layoutDirection == LayoutDirection.Ltr) {
+                                StyledSwipeActionSide.End
+                            } else {
+                                StyledSwipeActionSide.Start
+                            }
 
                             fun updateOffset(dragAmount: Float): Boolean {
                                 rawOffsetX += dragAmount
                                 val limit = currentThresholdInPx.value
                                     .coerceAtMost(size.width.toFloat())
+                                val minimumOffset = if (isActionAvailable(negativeSide)) -limit else 0f
+                                val maximumOffset = if (isActionAvailable(positiveSide)) limit else 0f
                                 val newValue = resolveSwipeOverscrollOffset(
                                     rawOffset = rawOffsetX,
-                                    minimumOffset = -limit,
-                                    maximumOffset = limit,
+                                    minimumOffset = minimumOffset,
+                                    maximumOffset = maximumOffset,
                                     maximumDistance = size.width.toFloat(),
                                     behavior = currentOverscrollBehavior.value,
                                 )
-                                if (newValue == offsetX) return false
-                                offsetX = newValue
-                                if (currentOverscrollBehavior.value != StyledSwipeOverscrollBehavior.Sticky) {
+                                val offsetChanged = newValue != offsetX
+                                if (offsetChanged) {
+                                    offsetX = newValue
+                                }
+                                val rawOffsetSideAvailable = when {
+                                    rawOffsetX > 0f -> isActionAvailable(positiveSide)
+                                    rawOffsetX < 0f -> isActionAvailable(negativeSide)
+                                    else -> true
+                                }
+                                if (
+                                    currentOverscrollBehavior.value != StyledSwipeOverscrollBehavior.Sticky ||
+                                    !rawOffsetSideAvailable
+                                ) {
                                     rawOffsetX = newValue
                                 }
-                                return true
+                                return offsetChanged
                             }
 
                             updateOffset(overSlop)
@@ -321,7 +347,7 @@ fun StyledSwipeToActionBox(
                         shape = shape,
                         backgroundColor = actionBackgroundColor,
                         contentColor = actionContentColor,
-                        contentPadding = contentPadding,
+                        contentPadding = actionContentPadding,
                         contentAlignment = revealedContentAlignment(contentAlignment, side),
                     ) {
                         SwipeActionContent(
