@@ -28,6 +28,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
@@ -77,6 +78,12 @@ class StyledCollapsibleHeaderState internal constructor(
      */
     suspend fun expand() {
         animateTo(0f)
+    }
+
+    internal suspend fun snapToNearest() {
+        if (fraction > 0f && fraction < 1f) {
+            animateTo(if (fraction < 0.5f) 0f else 1f)
+        }
     }
 
     internal fun dispatchRawDelta(deltaY: Float, headerHeightPx: Int): Float {
@@ -136,7 +143,8 @@ fun rememberStyledCollapsibleHeaderState(
  * The layout handles scroll input itself, so the content can be scrollable or static. Scrollable
  * children, such as [StyledLazyColumn], participate in nested scrolling. The default
  * [StyledCollapsibleHeaderScrollBehavior.ExitUntilCollapsed] behavior collapses the header before
- * the content scrolls and expands it after the content reaches its start.
+ * the content scrolls and expands it after the content reaches its start. Set [snapToNearest] to
+ * animate a partially collapsed header to its nearest endpoint after scrolling settles.
  */
 @Composable
 fun StyledCollapsibleHeader(
@@ -144,6 +152,7 @@ fun StyledCollapsibleHeader(
     state: StyledCollapsibleHeaderState = rememberStyledCollapsibleHeaderState(),
     scrollBehavior: StyledCollapsibleHeaderScrollBehavior =
         StyledCollapsibleHeaderScrollBehavior.ExitUntilCollapsed,
+    snapToNearest: Boolean = false,
     header: @Composable () -> Unit,
     stickyHeader: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
@@ -154,7 +163,7 @@ fun StyledCollapsibleHeader(
     val scrollableState = rememberScrollableState { deltaY ->
         state.dispatchRawDelta(deltaY, headerHeightPx.intValue)
     }
-    val nestedScrollConnection = remember(state, scrollBehavior) {
+    val nestedScrollConnection = remember(state, scrollBehavior, snapToNearest) {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
                 val collapsedFractionBefore = state.collapsedFraction
@@ -231,6 +240,13 @@ fun StyledCollapsibleHeader(
                     source = source,
                 )
                 return Offset(0f, consumedY)
+            }
+
+            override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity {
+                if (snapToNearest) {
+                    state.snapToNearest()
+                }
+                return Velocity.Zero
             }
         }
     }

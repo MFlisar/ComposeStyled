@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.michaelflisar.composestyled.StyledTheme
 import com.michaelflisar.composestyled.ui.components.StyledButton
 import com.michaelflisar.composestyled.ui.components.StyledPopupDropdownIndex
+import com.michaelflisar.composestyled.ui.components.StyledSwitch
 import com.michaelflisar.composestyled.ui.layout.StyledCollapsibleHeader
 import com.michaelflisar.composestyled.ui.layout.StyledCollapsibleHeaderScrollBehavior
 import com.michaelflisar.composestyled.ui.layout.StyledDialog
@@ -276,6 +277,7 @@ internal fun DemoLayouts(baseId: Int, expandState: ExpandState) {
     ) {
         val dialogState = rememberDialogState()
         val headerState = rememberStyledCollapsibleHeaderState()
+        val snapToNearest = rememberSaveable { mutableStateOf(false) }
         val listState = rememberLazyListState()
         val scope = rememberCoroutineScope()
         val scrollModes = listOf(
@@ -322,6 +324,11 @@ internal fun DemoLayouts(baseId: Int, expandState: ExpandState) {
                     selectedIndex = selectedContentMode,
                     title = "Content type",
                 )
+                StyledSwitch(
+                    checked = snapToNearest.value,
+                    onCheckedChange = { snapToNearest.value = it },
+                    label = { StyledText("Snap to nearest endpoint") },
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium)) {
                     StyledButton(onClick = { scope.launch { headerState.expand() } }) {
                         StyledText("Expand")
@@ -335,6 +342,7 @@ internal fun DemoLayouts(baseId: Int, expandState: ExpandState) {
                     modifier = Modifier.fillMaxWidth().height(220.dp),
                     state = headerState,
                     scrollBehavior = scrollBehavior,
+                    snapToNearest = snapToNearest.value,
                     header = {
                         Box(
                             modifier = Modifier

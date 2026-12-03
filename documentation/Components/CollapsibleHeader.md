@@ -27,7 +27,9 @@ the default `ExitUntilCollapsed` behavior collapses the header before the conten
 scrolls and expands it when downward scrolling reaches the content's start.
 `EnterAlways` expands the header as soon as the user scrolls down, even while the
 content is still scrolled. With static content, scroll input controls the header
-directly because there is no scrollable child to consume it.
+directly because there is no scrollable child to consume it. Set
+`snapToNearest = true` to animate a partially collapsed header to its nearest
+endpoint after scrolling and flinging settle; the default is `false`.
 
 `StyledCollapsibleHeaderState.collapsedFraction` is `0f` when expanded and `1f`
 when fully collapsed. It is saveable across recreation. Call the suspend
@@ -40,4 +42,5 @@ scope.launch {
 ```
 
 Both functions animate over 250 ms. A user scroll interrupts the current
-programmatic animation and takes over the state.
+programmatic animation and takes over the state. Snapping uses the same
+animation duration.
