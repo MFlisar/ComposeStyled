@@ -51,6 +51,13 @@ class CustomColors(
             textForeground = ColorToken.Theme.Tertiary,
         )
 
+        /** Uses the theme's background colors for filled styles and on-background for text styles. */
+        val Background = CustomColors(
+            filledBackground = ColorToken.Theme.Background,
+            filledForeground = ColorToken.Theme.OnBackground,
+            textForeground = ColorToken.Theme.OnBackground,
+        )
+
         /** Uses the theme's error colors for filled and text-style renderers. */
         val Error = CustomColors(
             filledBackground = ColorToken.Theme.Error,

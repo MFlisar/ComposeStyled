@@ -91,6 +91,7 @@ class Material3Card internal constructor(
                 contentColor = contentColor,
             )
             Variant.Outlined -> CardDefaults.outlinedCardColors(
+                containerColor = filledBackground,
                 contentColor = contentColor,
             )
         }

@@ -25,9 +25,11 @@ minimum interactive height to the visible card surface. The content slot is a
 `ColumnScope`, so children are arranged vertically and can use column-scoped
 modifiers such as `Modifier.align`. Clickable cards center their content when
 there is extra vertical space; non-clickable cards keep the default top
-alignment. Filled styles use
-`CustomColors.filledBackground` and `CustomColors.filledForeground`; outlined
-styles use `textForeground` and the optional border color. Elevation is part of
+alignment. Filled styles use `CustomColors.filledBackground` and
+`CustomColors.filledForeground`; outlined styles use `textForeground` and the
+optional border color. Material 3 also applies a supplied
+`CustomColors.filledBackground` to outlined cards, while retaining the native
+outlined-card background when no override is supplied. Elevation is part of
 customization because it is style-specific: Material 3 uses a supplied
 elevation for filled cards and otherwise retains its native default. Cupertino
 cards use no shadow by default. Fluent 2 uses 2 dp for standard cards and 0 dp

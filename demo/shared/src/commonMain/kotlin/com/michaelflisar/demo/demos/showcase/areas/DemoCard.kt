@@ -95,6 +95,13 @@ internal fun DemoCard(baseId: Int, expandState: ExpandState) {
 
         StyledOutlinedCard(
             modifier = Modifier.fillMaxWidth(),
+            customization = StyledCardDefaults.customize(colors = CustomColors.PrimarySurface),
+        ) {
+            StyledText("Outlined card with customized background (Material 3)")
+        }
+
+        StyledOutlinedCard(
+            modifier = Modifier.fillMaxWidth(),
             onClick = {},
             enabled = false,
         ) {
