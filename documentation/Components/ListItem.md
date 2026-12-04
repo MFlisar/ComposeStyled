@@ -93,7 +93,9 @@ Adjust `shape`, `minHeight`, `contentPadding` and `spacing` through parameters o
 registered defaults. `minHeight` is an additional lower bound for either
 overload, not a fixed height or a line-pattern selector. Semantic items retain
 their theme's pattern minimums, and native Material items cannot shrink below
-their native minimums.
+their native minimums. Material 3 also applies the theme's minimum interactive
+size to clickable items; non-clickable custom-content items honor `minHeight`
+without that interaction floor.
 
 Set `containerColor`, `contentColor`, `supportingColor` and `borderColor`
 directly. Each defaults to `Color.Unspecified`, so the renderer keeps its theme
