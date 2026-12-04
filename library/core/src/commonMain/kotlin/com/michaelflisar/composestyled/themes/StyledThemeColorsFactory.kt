@@ -68,13 +68,37 @@ private fun scheme(
     accents: AccentColors,
 ): StyledColorScheme {
     val neutralSurface = if (isDark) Color(0xFF1B2028) else Color.White
-    val surface = blend(neutralSurface, accents.primary, if (isDark) 0.06f else 0.04f)
-    val surfaceLowest = surface.atTone(if (isDark) 4f else 100f)
-    val surfaceLow = surface.atTone(if (isDark) 10f else 96f)
-    val surfaceColor = surface.atTone(if (isDark) 12f else 94f)
-    val surfaceHigh = surface.atTone(if (isDark) 17f else 92f)
-    val surfaceHighest = surface.atTone(if (isDark) 22f else 90f)
-    val inverseSurface = surface.atTone(if (isDark) 90f else 20f)
+    val surfaceTint = if (isDark) 0.06f else 0.04f
+    val surfaceLowest = blend(
+        neutralSurface.atTone(if (isDark) 4f else 100f),
+        accents.primary,
+        surfaceTint,
+    )
+    val surfaceLow = blend(
+        neutralSurface.atTone(if (isDark) 10f else 96f),
+        accents.primary,
+        surfaceTint,
+    )
+    val surfaceColor = blend(
+        neutralSurface.atTone(if (isDark) 12f else 94f),
+        accents.primary,
+        surfaceTint,
+    )
+    val surfaceHigh = blend(
+        neutralSurface.atTone(if (isDark) 17f else 92f),
+        accents.primary,
+        surfaceTint,
+    )
+    val surfaceHighest = blend(
+        neutralSurface.atTone(if (isDark) 22f else 90f),
+        accents.primary,
+        surfaceTint,
+    )
+    val inverseSurface = blend(
+        neutralSurface.atTone(if (isDark) 90f else 20f),
+        accents.primary,
+        surfaceTint,
+    )
     val background = blend(neutralSurface, accents.primary, if (isDark) 0.035f else 0.025f)
     val surfaceVariant = blend(neutralSurface, accents.primary, if (isDark) 0.12f else 0.075f)
     val primarySurface = blend(neutralSurface, accents.primary, if (isDark) 0.34f else 0.14f)

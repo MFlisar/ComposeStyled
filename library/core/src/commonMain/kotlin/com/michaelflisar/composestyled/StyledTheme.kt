@@ -219,7 +219,9 @@ fun StyledTheme(
     behavior: StyledTheme.Behavior = StyledTheme.Behavior(
         showScrollbars = PlatformDefaults.showScrollbars(platform)
     ),
-    additionalColorDefinitions: List<StyledColorScheme.Definition> = emptyList(),
+    additionalColorDefinitions: @Composable StyledColorScheme.() -> List<StyledColorScheme.Definition> = {
+        emptyList()
+    },
     customization: (@Composable StyledRegistry.Builder.() -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
@@ -240,37 +242,41 @@ fun StyledTheme(
         } else {
             config.colors
         }
-    val colors = resolvedThemeColors.resolve(config.variant, isDark, contrast).copy(
-        additionalColorDefinitions = additionalColorDefinitions,
-    )
+    val baseColors = resolvedThemeColors.resolve(config.variant, isDark, contrast)
 
     CompositionLocalProvider(
         LocalPlatform provides platform,
         // styles
-        LocalStyledColorScheme provides colors,
+        LocalStyledColorScheme provides baseColors,
         LocalStyledTypography provides typography,
         LocalStyledShapes provides shapes,
         LocalStyledPadding provides paddings,
         LocalStyledSpacing provides spacings,
         LocalStyledTextStyle provides typography.bodyMedium,
-        LocalStyledContentColor provides colors.onBackground,
+        LocalStyledContentColor provides baseColors.onBackground,
         LocalStyledSizes provides sizes,
         LocalStyledBehavior provides behavior
     ) {
-        ProvideFloatingHostIfMissing {
-            provider.Root {
-                val definition = provider.definition()
-                val defaultRegistry = StyledRegistry.createComposable(definition.registry) {
-                    register(provider.defaultIconSet)
-                }
-                val registry = customization?.let {
-                    StyledRegistry.createComposable(defaultRegistry, it)
-                } ?: defaultRegistry
-                CompositionLocalProvider(
-                    LocalStyledThemeName provides definition.name,
-                    LocalStyledRegistry provides registry,
-                ) {
-                    content()
+        val colors = baseColors.copy(
+            additionalColorDefinitions = baseColors.additionalColorDefinitions +
+                additionalColorDefinitions(baseColors),
+        )
+        CompositionLocalProvider(LocalStyledColorScheme provides colors) {
+            ProvideFloatingHostIfMissing {
+                provider.Root {
+                    val definition = provider.definition()
+                    val defaultRegistry = StyledRegistry.createComposable(definition.registry) {
+                        register(provider.defaultIconSet)
+                    }
+                    val registry = customization?.let {
+                        StyledRegistry.createComposable(defaultRegistry, it)
+                    } ?: defaultRegistry
+                    CompositionLocalProvider(
+                        LocalStyledThemeName provides definition.name,
+                        LocalStyledRegistry provides registry,
+                    ) {
+                        content()
+                    }
                 }
             }
         }
@@ -319,15 +325,18 @@ fun UpdateStyledThemeLocals(
  * Applies registry changes to a subtree without changing the enclosing theme.
  *
  * The [update] builder inherits the current registry; register replacements before updating their
- * defaults.
+ * defaults. It is inlined so state reads in [update] rebuild the scoped registry when they change.
  */
 @Composable
-fun UpdateStyledCustomization(
-    update: @Composable StyledRegistry.Builder.() -> Unit,
-    content: @Composable () -> Unit,
+inline fun UpdateStyledCustomization(
+    crossinline update: @Composable StyledRegistry.Builder.() -> Unit,
+    noinline content: @Composable () -> Unit,
 ) {
     val parentRegistry = LocalStyledRegistry.current
-    val childRegistry = StyledRegistry.createComposable(parentRegistry, update)
+    val builder = StyledRegistry.Builder(parentRegistry)
+    builder.update()
+    val childRegistry =
+        StyledRegistry.createComposable(parentRegistry, builder.snapshot())
 
     CompositionLocalProvider(
         LocalStyledRegistry provides childRegistry,

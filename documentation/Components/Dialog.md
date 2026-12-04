@@ -497,6 +497,32 @@ Icon-only actions use the label as their accessibility description and tooltip.
 Both text and icon controls receive the modal action context, so registered
 button/icon-button replacements affect modal actions too.
 
+### Three-action ordering
+
+When positive, negative and neutral actions are all present, `Auto` follows the
+platform's action order. In a horizontal row, non-iOS platforms place neutral
+at logical start, followed by negative and positive; iOS places negative,
+neutral and positive. If the actions wrap, or the renderer stacks them
+vertically, the order is positive, negative, neutral on non-iOS platforms and
+positive, neutral, negative on iOS.
+
+Set `neutralActionPlacement` in `StyledDialog.Defaults` to `Separate` to place
+neutral at logical start and keep negative/positive together at logical end
+when all three fit on one row. If they do not fit, or the renderer uses a
+vertical layout, it falls back to `Auto`.
+
+```kotlin
+UpdateStyledCustomization(
+    update = {
+        update(StyledDialog.DefaultsKey) {
+            copy(neutralActionPlacement = StyledDialog.NeutralActionPlacement.Separate)
+        }
+    },
+) {
+    // Dialogs in this subtree use the separated neutral action when it fits.
+}
+```
+
 For theme-wide toolbar presentation preferences, replace the modal renderer
 through `StyledTheme(customization)`:
 
@@ -671,7 +697,7 @@ Embedded sheets use their own `StyledBottomSheet.Key`/`DefaultsKey` and
 |-------|---------------|----------------------------|---------------|--------------------------|
 | Material 3 | Native `BasicAlertDialog` host and Material surface; trailing text buttons | Negative leading, positive trailing in toolbar; neutral in footer | Trailing text buttons | Trailing footer actions; default-role actions use text buttons |
 | Cupertino | Full-width vertical positive, neutral, negative actions | Centered title, negative leading, positive trailing; neutral in footer | Full-width vertical plain actions | Bottom footer; default-role actions use plain buttons |
-| Fluent 2 | Trailing positive, neutral, negative actions | Window-like title bar with all actions in bottom footer | Trailing positive, neutral, negative actions | Positive, neutral, negative footer actions with Fluent action-slot hierarchy |
+| Fluent 2 | Trailing text actions; three-action `Auto` order matches other non-iOS themes | Window-like title bar with all actions in bottom footer | Trailing text actions; three-action `Auto` order matches other non-iOS themes | Three-action `Auto` order matches other non-iOS themes; default-role actions use Fluent action-slot hierarchy |
 
 When `expandToFullScreen` is enabled, Material 3 and Cupertino promote positive
 and negative sheet actions into the top bar, matching their fullscreen-dialog

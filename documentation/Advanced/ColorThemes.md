@@ -126,10 +126,10 @@ white only as much as required. Applications should still check their complete
 UI and custom renderer colors, which may introduce additional color
 combinations.
 
-The standard surface role has five levels generated from a subtly palette-tinted
-base: `surfaceLowest`, `surfaceLow`, `surface`, `surfaceHigh` and
-`surfaceHighest`. In Material 3 these map to the five `surfaceContainer` roles,
-with `surface` as the middle level.
+The standard surface role has five levels: `surfaceLowest`, `surfaceLow`,
+`surface`, `surfaceHigh` and `surfaceHighest`. Each level receives a subtle tint
+from the palette's primary color. In Material 3 these map to the five
+`surfaceContainer` roles, with `surface` as the middle level.
 `surfaceVariant`, `primarySurface`, `secondarySurface` and `tertiarySurface`
 remain separate semantic roles. `inverseSurface` and `inverseOnSurface` form a
 paired role for content shown on an inverted surface.
@@ -151,23 +151,37 @@ supporting foreground. `StyledTheme.contentColorFor(backgroundColor)` remains
 the lookup for the standard foreground color.
 
 Applications can add their own semantic color definitions to the active scheme
-by passing them to `StyledTheme`. Both `supportingContentColor()` and
-`contentColorFor()` include these definitions:
+by passing a composable builder to `StyledTheme`. The builder runs with the
+resolved `StyledColorScheme` as its receiver, so definitions can vary by
+`isDarkTheme` or use the active palette. Both `supportingContentColor()` and
+`contentColorFor()` include the returned definitions:
 
 ```kotlin
 import androidx.compose.ui.graphics.Color
 import com.michaelflisar.composestyled.tokens.StyledColorScheme
 
-val commentColorDefinition = StyledColorScheme.Definition(
-    color = Color(0xFFE5E5E5),
-    onColor = Color(0xFF242424),
-    onColorSupporting = Color(0xFF555555),
-)
-
 StyledTheme(
     platform = platform,
     provider = themeProvider,
-    additionalColorDefinitions = listOf(commentColorDefinition),
+    additionalColorDefinitions = {
+        if (isDarkTheme) {
+            listOf(
+                StyledColorScheme.Definition(
+                    color = Color(0xFF303030),
+                    onColor = Color(0xFFE5E5E5),
+                    onColorSupporting = Color(0xFFBDBDBD),
+                ),
+            )
+        } else {
+            listOf(
+                StyledColorScheme.Definition(
+                    color = Color(0xFFE5E5E5),
+                    onColor = Color(0xFF242424),
+                    onColorSupporting = Color(0xFF555555),
+                ),
+            )
+        }
+    },
 ) {
     content()
 }

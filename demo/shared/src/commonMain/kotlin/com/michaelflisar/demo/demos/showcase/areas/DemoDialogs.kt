@@ -45,6 +45,7 @@ import com.michaelflisar.demo.helper.SubTitle
 internal fun DemoDialogs(baseId: Int, expandState: ExpandState) {
     RegionContainer(title = "Dialogs", id = baseId + 1, expanded = expandState) {
         val dialog = rememberDialogState()
+        val threeActionDialog = rememberDialogState()
         val fullscreen = rememberDialogState()
         val toolbarDialog = rememberDialogState()
         val adaptive = rememberDialogState()
@@ -82,6 +83,9 @@ internal fun DemoDialogs(baseId: Int, expandState: ExpandState) {
         var floatingWindowScrim by rememberSaveable { mutableStateOf(false) }
         var customizeBubble by rememberSaveable { mutableStateOf(false) }
         var actionPresentation by rememberSaveable { mutableStateOf(StyledDialog.ButtonPresentation.Auto) }
+        var selectedNeutralActionPlacement by rememberSaveable {
+            mutableStateOf(StyledDialog.NeutralActionPlacement.Auto)
+        }
         var includeActionIcons by rememberSaveable { mutableStateOf(true) }
         var actionCount by rememberSaveable { mutableStateOf(0) }
         val useIcons =
@@ -139,6 +143,17 @@ internal fun DemoDialogs(baseId: Int, expandState: ExpandState) {
 
             }) {
                 StyledText("Action presentation: $actionPresentation")
+            }
+            StyledButton(onClick = {
+                selectedNeutralActionPlacement = when (selectedNeutralActionPlacement) {
+                    StyledDialog.NeutralActionPlacement.Auto ->
+                        StyledDialog.NeutralActionPlacement.Separate
+
+                    StyledDialog.NeutralActionPlacement.Separate ->
+                        StyledDialog.NeutralActionPlacement.Auto
+                }
+            }) {
+                StyledText("Neutral action placement: $selectedNeutralActionPlacement")
             }
             StyledButton(onClick = {
                 fullscreenAnimation = when (fullscreenAnimation) {
@@ -297,6 +312,9 @@ internal fun DemoDialogs(baseId: Int, expandState: ExpandState) {
             verticalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium),
         ) {
             StyledButton(onClick = dialog::show) { StyledText("Modal dialog") }
+            StyledButton(onClick = threeActionDialog::show) {
+                StyledText("Three-action dialog")
+            }
             StyledButton(onClick = fullscreen::show) { StyledText("Fullscreen dialog") }
             StyledButton(onClick = toolbarDialog::show) { StyledText("Toolbar dialog") }
             StyledButton(onClick = adaptive::show) { StyledText("Adaptive editor (resize the window)") }
@@ -313,17 +331,48 @@ internal fun DemoDialogs(baseId: Int, expandState: ExpandState) {
         // Dialogs and sheets
         // -------------
 
-        StyledDialog(
-            state = dialog, properties = properties, buttons = buttons,
-            style = StyledDialog.Style.Dialog(maxWidth = if (narrowDialog) 400.dp else null),
-            title = if (showTitle) ({ StyledText("Save changes?") }) else null,
-        ) { contentPadding ->
-            Column(
-                verticalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium),
-                modifier = Modifier.padding(contentPadding),
-            ) {
-                StyledText("Actions use the active StyledButton or StyledIconButton renderer. Apply keeps custom content.")
-                StyledButton(onClick = { actionCount++ }) { StyledText("Normal button in the body") }
+        UpdateStyledCustomization(
+            update = {
+                update(StyledDialog.DefaultsKey) {
+                    copy(neutralActionPlacement = selectedNeutralActionPlacement)
+                }
+            },
+        ) {
+            StyledDialog(
+                state = threeActionDialog,
+                style = StyledDialog.Style.Dialog(maxWidth = 320.dp),
+                title = { StyledText("Save changes?") },
+                buttons = StyledDialog.Buttons(
+                    positive = StyledDialog.Button(
+                        label = "Save",
+                        onClick = { actionCount++ },
+                    ),
+                    negative = StyledDialog.Button(label = "Cancel"),
+                    neutral = StyledDialog.Button(
+                        onClick = { actionCount++ },
+                        dismissOnClick = false,
+                    ) {
+                        StyledText("Custom action")
+                    },
+                ),
+            ) { contentPadding ->
+                StyledText(
+                    "The custom action keeps the dialog open.",
+                    Modifier.padding(contentPadding),
+                )
+            }
+            StyledDialog(
+                state = dialog, properties = properties, buttons = buttons,
+                style = StyledDialog.Style.Dialog(maxWidth = if (narrowDialog) 400.dp else null),
+                title = if (showTitle) ({ StyledText("Save changes?") }) else null,
+            ) { contentPadding ->
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium),
+                    modifier = Modifier.padding(contentPadding),
+                ) {
+                    StyledText("Actions use the active StyledButton or StyledIconButton renderer. Apply keeps custom content.")
+                    StyledButton(onClick = { actionCount++ }) { StyledText("Normal button in the body") }
+                }
             }
         }
         StyledDialog(

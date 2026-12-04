@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import com.michaelflisar.composestyled.StyledTheme
 import com.michaelflisar.composestyled.atTone
 import com.michaelflisar.composestyled.classes.StyledThemeDefinition
@@ -207,6 +208,13 @@ private fun StyledTypography.toMaterial3Typography() = Typography(
 @OptIn(InternalComposeStyledApi::class)
 private fun StyledColorScheme.toMaterial3ColorScheme(): ColorScheme {
     val defaults = if (isDarkTheme) darkColorScheme() else lightColorScheme()
+    val surfaceTintAmount = if (isDarkTheme) 0.06f else 0.04f
+    fun surfaceTone(tone: Float) = lerp(
+        surface.atTone(tone),
+        primary,
+        surfaceTintAmount,
+    )
+
     return defaults.copy(
         primary = primary,
         onPrimary = onPrimary,
@@ -237,8 +245,8 @@ private fun StyledColorScheme.toMaterial3ColorScheme(): ColorScheme {
         outline = outline,
         outlineVariant = outlineVariant,
         scrim = Color.Black,
-        surfaceBright = surface.atTone(if (isDarkTheme) 24f else 98f),
-        surfaceDim = surface.atTone(if (isDarkTheme) 6f else 87f),
+        surfaceBright = surfaceTone(if (isDarkTheme) 24f else 98f),
+        surfaceDim = surfaceTone(if (isDarkTheme) 6f else 87f),
         surfaceContainerLowest = surfaceLowest,
         surfaceContainerLow = surfaceLow,
         surfaceContainer = surface,

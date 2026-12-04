@@ -89,6 +89,7 @@ class Material3Dialog internal constructor(
         maxWidth: Dp,
         maxHeightFraction: Float,
         edgeMargin: Dp,
+        neutralActionPlacement: StyledDialog.NeutralActionPlacement,
         properties: StyledDialog.Properties,
         title: (@Composable () -> Unit)?,
         buttons: StyledDialog.Buttons,
@@ -109,7 +110,7 @@ class Material3Dialog internal constructor(
             ) { bounds ->
                 Alert(
                     bounds.then(modifier).dialogInput(properties.dismissOnBackPress, onDismissRequest),
-                    shape, title, buttons, content,
+                    shape, title, buttons, neutralActionPlacement, content,
                 )
             }
         }

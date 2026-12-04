@@ -28,6 +28,7 @@ Column {
     PreferenceScreen(state = preferenceState, filter = filter) {
         PreferenceSection(
             title = "General",
+            icon = StyledIcons.Settings,
             filterTags = listOf("Account"),
         ) {
             PreferenceBool(
@@ -73,6 +74,8 @@ PreferenceItem(
 ## Sections, groups and state
 
 `PreferenceSection` is not expandable by default, so its rows stay visible.
+Give a titled section an optional leading `IconComposable` with the `icon`
+parameter; titleless sections have no header and therefore no icon.
 Set `isExpandable = true` to make a section collapsible; its rows animate
 vertically and stay clipped to the animated content area until the transition
 finishes. Use `isInitiallyExpanded = false` to start an expandable,

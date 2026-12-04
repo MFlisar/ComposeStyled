@@ -67,6 +67,7 @@ object StyledDialog {
         val edgeMargin: Dp = 24.dp,
         val floatingInitialSize: DpSize = DpSize(720.dp, 480.dp),
         val floatingMinSize: DpSize = DpSize(320.dp, 240.dp),
+        val neutralActionPlacement: NeutralActionPlacement = NeutralActionPlacement.Auto,
     )
 
     // -------------
@@ -222,6 +223,15 @@ object StyledDialog {
 
     enum class ActionSlot { Positive, Negative, Neutral }
 
+    /** Controls how a third, neutral action is arranged with the positive and negative actions. */
+    enum class NeutralActionPlacement {
+        /** Follows the active platform's action order. */
+        Auto,
+
+        /** Separates the neutral action from the positive/negative pair when all three fit in one row. */
+        Separate,
+    }
+
     @Immutable
     data class ActionContext(
         val context: Context,
@@ -368,6 +378,7 @@ object StyledDialog {
             properties: Properties,
             title: (@Composable () -> Unit)?,
             buttons: Buttons,
+            neutralActionPlacement: NeutralActionPlacement,
             visible: Boolean,
             isVisible: () -> Boolean,
             content: @Composable ColumnScope.(PaddingValues) -> Unit,
@@ -386,6 +397,9 @@ object StyledDialogDefaults {
 
     val style: StyledDialog.Style
         @Composable get() = defaults.style
+
+    val neutralActionPlacement: StyledDialog.NeutralActionPlacement
+        @Composable get() = defaults.neutralActionPlacement
 
     /** Wraps dialog content in the standard full-width column and applies its content padding. */
     fun content(
@@ -456,6 +470,7 @@ fun StyledDialog(
         val registry = LocalStyledRegistry.current
         val implementation = registry[StyledDialog.Key]
         val resolvedButtons = dialogButtons(state, properties, buttons, onDismissRequest)
+        val neutralActionPlacement = StyledDialogDefaults.neutralActionPlacement
         if (style is StyledDialog.Style.FloatingWindow) {
             val host = checkNotNull(LocalFloatingDialogHost.current) {
                 "StyledDialog.Style.FloatingWindow requires StyledTheme or StyledFloatingHost"
@@ -471,7 +486,8 @@ fun StyledDialog(
                         ) {
                             implementation.Render(
                                 style, onDismissRequest, dismissWithoutAnimation, modifier, properties,
-                                title, resolvedButtons, visible, { state.visible }, content,
+                                title, resolvedButtons, neutralActionPlacement, visible,
+                                { state.visible }, content,
                             )
                         }
                     }
@@ -489,7 +505,7 @@ fun StyledDialog(
             ) {
                 implementation.Render(
                     style, onDismissRequest, dismissWithoutAnimation, modifier, properties,
-                    title, resolvedButtons, visible, { state.visible }, content,
+                    title, resolvedButtons, neutralActionPlacement, visible, { state.visible }, content,
                 )
             }
         }

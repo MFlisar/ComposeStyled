@@ -109,6 +109,7 @@ internal fun FoundationFloatingDialog(
     actionSpacing: Dp,
     actionRowSpacing: Dp,
     stackPositiveActionFirst: Boolean,
+    neutralActionPlacement: StyledDialog.NeutralActionPlacement,
     content: @Composable ColumnScope.(PaddingValues) -> Unit,
 ) {
     val density = LocalDensity.current
@@ -490,7 +491,8 @@ internal fun FoundationFloatingDialog(
                             DialogActions(
                                 buttons,
                                 StyledDialog.Context.DialogAction,
-                                Modifier.fillMaxWidth().padding(
+                                neutralActionPlacement = neutralActionPlacement,
+                                modifier = Modifier.fillMaxWidth().padding(
                                     start = StyledTheme.spacing.large,
                                     end = StyledTheme.spacing.large,
                                     bottom = StyledTheme.spacing.medium,

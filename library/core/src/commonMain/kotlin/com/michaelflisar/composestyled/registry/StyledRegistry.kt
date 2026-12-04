@@ -6,6 +6,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import kotlin.PublishedApi
 
 /**
  * Hierarchical registry of component implementations and defaults.
@@ -29,7 +30,15 @@ class StyledRegistry internal constructor(
         ): StyledRegistry {
             val componentsBuilder = Builder(parent)
             componentsBuilder.builder()
-            val entries = componentsBuilder.snapshot()
+            return createComposable(parent, componentsBuilder.snapshot())
+        }
+
+        @Composable
+        @PublishedApi
+        internal fun createComposable(
+            parent: StyledRegistry?,
+            entries: Map<StyledKey<*>, Any>,
+        ): StyledRegistry {
             return remember(parent, entries) {
                 StyledRegistry(
                     parent = parent,
@@ -48,7 +57,7 @@ class StyledRegistry internal constructor(
         (entries[key] as? T) ?: parent?.getOrNull(key)
 
 
-    class Builder internal constructor(
+    class Builder @PublishedApi internal constructor(
         private val parent: StyledRegistry? = null,
     ) {
 
@@ -75,6 +84,7 @@ class StyledRegistry internal constructor(
             entries[key] = current.update()
         }
 
+        @PublishedApi
         internal fun snapshot(): Map<StyledKey<*>, Any> = entries.toMap()
     }
 }

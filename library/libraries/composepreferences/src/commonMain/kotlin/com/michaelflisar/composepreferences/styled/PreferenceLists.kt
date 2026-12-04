@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -575,6 +576,7 @@ private fun <T : Any> PreferenceListDropdownItem(
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium),
+        verticalAlignment = Alignment.CenterVertically,
         modifier = modifier,
     ) {
         itemLeadingContent?.invoke(item)

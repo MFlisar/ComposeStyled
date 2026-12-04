@@ -127,6 +127,7 @@ internal fun FoundationDialogSheet(
     actionSpacing: Dp,
     actionRowSpacing: Dp,
     stackPositiveActionFirst: Boolean,
+    neutralActionPlacement: StyledDialog.NeutralActionPlacement,
     footerTopPadding: Dp,
     maxWidth: Dp,
     maxHeightFraction: Float,
@@ -547,6 +548,7 @@ internal fun FoundationDialogSheet(
                                     itemSpacing = actionSpacing,
                                     rowSpacing = actionRowSpacing,
                                     stackPositiveFirst = stackPositiveActionFirst,
+                                    neutralActionPlacement = neutralActionPlacement,
                                 )
                             }
                         }
@@ -581,6 +583,7 @@ internal fun FoundationDialogSheet(
                             itemSpacing = actionSpacing,
                             rowSpacing = actionRowSpacing,
                             stackPositiveFirst = stackPositiveActionFirst,
+                            neutralActionPlacement = neutralActionPlacement,
                         )
                     }
                 }
@@ -600,12 +603,14 @@ private fun SheetFooterActions(
     itemSpacing: Dp,
     rowSpacing: Dp,
     stackPositiveFirst: Boolean,
+    neutralActionPlacement: StyledDialog.NeutralActionPlacement,
 ) {
     Column(modifier) {
         AnimatedVisibility(visible = !moveToToolbar) {
             DialogActions(
                 buttons,
                 StyledDialog.Context.BottomSheetAction,
+                neutralActionPlacement = neutralActionPlacement,
                 vertical = vertical,
                 positiveFirst = positiveFirst,
                 itemSpacing = itemSpacing,
@@ -617,6 +622,7 @@ private fun SheetFooterActions(
             DialogActions(
                 StyledDialog.Buttons(neutral = buttons.neutral),
                 StyledDialog.Context.FullscreenAction,
+                neutralActionPlacement = neutralActionPlacement,
                 vertical = vertical,
                 positiveFirst = positiveFirst,
                 itemSpacing = itemSpacing,

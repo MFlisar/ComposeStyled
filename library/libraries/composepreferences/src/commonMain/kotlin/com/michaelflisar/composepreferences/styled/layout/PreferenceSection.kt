@@ -59,7 +59,7 @@ import com.michaelflisar.composestyled.ui.primitives.StyledExpandIcon
 import com.michaelflisar.composestyled.ui.primitives.StyledHorizontalDivider
 import kotlin.collections.plus
 
-/** A group of related preferences that can optionally be expanded. */
+/** A titled group of related preferences with an optional leading icon and expandable content. */
 @Composable
 fun PreferenceSection(
     title: String,
@@ -71,11 +71,13 @@ fun PreferenceSection(
     isEnabled: @Composable () -> Boolean = { true },
     isVisible: @Composable () -> Boolean = { true },
     isInitiallyExpanded: Boolean = true,
+    icon: IconComposable? = null,
     content: @Composable () -> Unit,
 ) {
     PreferenceSectionImpl(
         title = title,
         subtitle = subtitle,
+        icon = icon,
         modifier = modifier,
         key = key,
         expanded = null,
@@ -101,6 +103,7 @@ fun PreferenceSection(
     PreferenceSectionImpl(
         title = null,
         subtitle = null,
+        icon = null,
         modifier = modifier,
         key = key,
         expanded = null,
@@ -113,7 +116,7 @@ fun PreferenceSection(
     )
 }
 
-/** A preference section whose expanded state is controlled by the caller. */
+/** A preference section with an optional leading icon and caller-controlled expanded state. */
 @Composable
 fun PreferenceSection(
     title: String,
@@ -125,11 +128,13 @@ fun PreferenceSection(
     filterTags: List<String> = emptyList(),
     isEnabled: @Composable () -> Boolean = { true },
     isVisible: @Composable () -> Boolean = { true },
+    icon: IconComposable? = null,
     content: @Composable () -> Unit,
 ) {
     PreferenceSectionImpl(
         title = title,
         subtitle = subtitle,
+        icon = icon,
         modifier = modifier,
         key = key,
         expanded = expanded,
@@ -146,6 +151,7 @@ fun PreferenceSection(
 private fun PreferenceSectionImpl(
     title: String?,
     subtitle: String?,
+    icon: IconComposable?,
     modifier: Modifier,
     key: String?,
     expanded: MutableState<Boolean>?,
@@ -356,6 +362,8 @@ private fun PreferenceSectionImpl(
                 PreferenceRowContent(
                     title = title.orEmpty(),
                     subtitle = subtitle,
+                    icon = icon,
+                    iconSize = StyledIconDefaults.size * 0.8f,
                     trailing = if (canExpand) {
                         {
                             StyledExpandIcon(
@@ -587,6 +595,7 @@ internal fun PreferenceRowContent(
     subtitle: String?,
     modifier: Modifier = Modifier,
     icon: IconComposable? = null,
+    iconSize: Dp = StyledIconDefaults.size,
     trailing: (@Composable RowScope.(textStyle: TextStyle) -> Unit)? = null,
     enabled: Boolean,
     clickable: Boolean,
@@ -604,6 +613,7 @@ internal fun PreferenceRowContent(
         title = title,
         subtitle = subtitle,
         icon = icon,
+        iconSize = iconSize,
         trailing = trailing?.let { content ->
             {
                 content(titleStyle)

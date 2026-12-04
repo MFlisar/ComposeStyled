@@ -193,10 +193,14 @@ internal fun DemoPagePreferences(onBack: () -> Unit) {
             ) {
                 PreferenceSection(
                     title = "Boolean Preferences",
+                    icon = StyledIcons.Notifications,
                     isExpandable = false,
                     filterTags = listOf("Toggle", "Switch", "Preferences"),
                 ) {
-                    PreferenceGroup(title = "Boolean preference") {
+                    PreferenceGroup(
+                        icon = StyledIcons.Notifications,
+                        title = "Boolean preference"
+                    ) {
                         PreferenceBool(
                             value = notifications,
                             title = "Notifications",

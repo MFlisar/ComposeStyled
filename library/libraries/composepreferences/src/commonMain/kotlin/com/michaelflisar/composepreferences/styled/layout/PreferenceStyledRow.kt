@@ -1,10 +1,12 @@
 package com.michaelflisar.composepreferences.styled.layout
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -22,6 +24,7 @@ import com.michaelflisar.composepreferences.styled.PreferenceStyle
 import com.michaelflisar.composestyled.classes.IconComposable
 import com.michaelflisar.composestyled.runtime.InternalComposeStyledApi
 import com.michaelflisar.composestyled.ui.components.StyledIcon
+import com.michaelflisar.composestyled.ui.components.StyledIconDefaults
 import com.michaelflisar.composestyled.ui.components.StyledListItem
 import com.michaelflisar.composestyled.ui.components.StyledListItemDefaults
 import com.michaelflisar.composestyled.ui.icons.StyledIcons
@@ -35,6 +38,7 @@ internal fun PreferenceStyledRow(
     subtitle: String?,
     modifier: Modifier = Modifier,
     icon: IconComposable? = null,
+    iconSize: Dp = StyledIconDefaults.size,
     iconContentDescription: String? = null,
     trailing: (@Composable RowScope.() -> Unit)? = null,
     inlineContent: (@Composable ColumnScope.() -> Unit)? = null,
@@ -67,10 +71,16 @@ internal fun PreferenceStyledRow(
         supportingColor = supportingColor ?: colors.supportingColor,
         leading = leadingIcon?.let {
             {
-                StyledIcon(
-                    icon = it,
-                    contentDescription = iconContentDescription.takeIf { icon != null },
-                )
+                Box(
+                    modifier = Modifier.size(StyledIconDefaults.size),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    StyledIcon(
+                        icon = it,
+                        contentDescription = iconContentDescription.takeIf { icon != null },
+                        size = iconSize,
+                    )
+                }
             }
         },
         actions = trailing?.takeIf { inlineContent == null }?.let { content ->

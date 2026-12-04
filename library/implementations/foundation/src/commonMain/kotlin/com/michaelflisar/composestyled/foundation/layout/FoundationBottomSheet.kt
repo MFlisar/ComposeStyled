@@ -11,6 +11,7 @@ import com.michaelflisar.composestyled.runtime.InternalComposeStyledApi
 import com.michaelflisar.composestyled.ui.layout.StyledBottomSheet
 import com.michaelflisar.composestyled.ui.layout.StyledBottomSheetDefaults
 import com.michaelflisar.composestyled.ui.layout.StyledDialog
+import com.michaelflisar.composestyled.ui.layout.StyledDialogDefaults
 
 @InternalComposeStyledApi
 abstract class FoundationBottomSheet : StyledBottomSheet.Implementation {
@@ -59,6 +60,7 @@ abstract class FoundationBottomSheet : StyledBottomSheet.Implementation {
             presentationMapping = presentationMapping,
             actionSpacing = actionSpacing, actionRowSpacing = actionRowSpacing,
             stackPositiveActionFirst = stackPositiveActionFirst,
+            neutralActionPlacement = StyledDialogDefaults.neutralActionPlacement,
             footerTopPadding = footerTopPadding,
             maxWidth = width, maxHeightFraction = height, edgeMargin = margin,
         )

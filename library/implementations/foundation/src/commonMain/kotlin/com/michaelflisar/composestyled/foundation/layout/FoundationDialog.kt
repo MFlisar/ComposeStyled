@@ -123,6 +123,7 @@ abstract class FoundationDialog : StyledDialog.Implementation {
         properties: StyledDialog.Properties,
         title: (@Composable () -> Unit)?,
         buttons: StyledDialog.Buttons,
+        neutralActionPlacement: StyledDialog.NeutralActionPlacement,
         visible: Boolean,
         isVisible: () -> Boolean,
         content: @Composable ColumnScope.(PaddingValues) -> Unit,
@@ -173,6 +174,7 @@ abstract class FoundationDialog : StyledDialog.Implementation {
                 actionSpacing = actionSpacing,
                 actionRowSpacing = actionRowSpacing,
                 stackPositiveActionFirst = stackPositiveActionFirst,
+                neutralActionPlacement = neutralActionPlacement,
                 content = content,
             )
             return
@@ -212,7 +214,7 @@ abstract class FoundationDialog : StyledDialog.Implementation {
         if (style is StyledDialog.Style.Dialog) {
             Modal(
                 onDismissRequest, modifier, shape, maxWidth, maxHeightFraction, edgeMargin,
-                properties, title, buttons, content,
+                neutralActionPlacement, properties, title, buttons, content,
             )
         } else {
             Dialog(
@@ -248,6 +250,7 @@ abstract class FoundationDialog : StyledDialog.Implementation {
                         actionSpacing = actionSpacing,
                         actionRowSpacing = actionRowSpacing,
                         stackPositiveActionFirst = stackPositiveActionFirst,
+                        neutralActionPlacement = neutralActionPlacement,
                         footerTopPadding = sheetFooterTopPadding,
                         maxWidth = maxWidth,
                         maxHeightFraction = maxHeightFraction,
@@ -344,6 +347,7 @@ abstract class FoundationDialog : StyledDialog.Implementation {
                                     Modifier.fillMaxSize(), shape, title, buttons, content,
                                     edgeToEdge = true,
                                     expandableHeader = style.expandableHeader,
+                                    neutralActionPlacement = neutralActionPlacement,
                                     applyStatusBarStyle = applyStatusBarStyle,
                                     applyNavigationBarStyle = applyNavigationBarStyle,
                                 )
@@ -356,6 +360,7 @@ abstract class FoundationDialog : StyledDialog.Implementation {
                                 ),
                                 shape, title, buttons, content,
                                 edgeToEdge = toolbarExpansionProgress.floatValue >= 0.999f,
+                                neutralActionPlacement = neutralActionPlacement,
                                 toolbarDragEnabled = canExpandToolbar &&
                                     (canExitToolbarFullscreen || !toolbarExpanded.value),
                                 toolbarExpansionProgress = toolbarExpansionProgress.floatValue,
@@ -399,6 +404,7 @@ abstract class FoundationDialog : StyledDialog.Implementation {
         maxWidth: Dp,
         maxHeightFraction: Float,
         edgeMargin: Dp,
+        neutralActionPlacement: StyledDialog.NeutralActionPlacement,
         properties: StyledDialog.Properties,
         title: (@Composable () -> Unit)?,
         buttons: StyledDialog.Buttons,
@@ -418,7 +424,7 @@ abstract class FoundationDialog : StyledDialog.Implementation {
             ) { bounds ->
                 Alert(
                     bounds.then(modifier).dialogInput(properties.dismissOnBackPress, onDismissRequest),
-                    shape, title, buttons, content,
+                    shape, title, buttons, neutralActionPlacement, content,
                 )
             }
         }
@@ -430,6 +436,7 @@ abstract class FoundationDialog : StyledDialog.Implementation {
         shape: Shape,
         title: (@Composable () -> Unit)?,
         buttons: StyledDialog.Buttons,
+        neutralActionPlacement: StyledDialog.NeutralActionPlacement,
         content: @Composable ColumnScope.(PaddingValues) -> Unit,
     ) {
         StyledSurface(
@@ -473,6 +480,7 @@ abstract class FoundationDialog : StyledDialog.Implementation {
                 }
                 DialogActions(
                     buttons, StyledDialog.Context.DialogAction,
+                    neutralActionPlacement = neutralActionPlacement,
                     modifier = Modifier.fillMaxWidth()
                         .padding(horizontal = alertPadding)
                         .padding(bottom = alertPadding),
@@ -494,6 +502,7 @@ abstract class FoundationDialog : StyledDialog.Implementation {
         buttons: StyledDialog.Buttons,
         content: @Composable ColumnScope.(PaddingValues) -> Unit,
         edgeToEdge: Boolean,
+        neutralActionPlacement: StyledDialog.NeutralActionPlacement,
         toolbarDragEnabled: Boolean = false,
         toolbarExpansionProgress: Float = 0f,
         onToolbarDragStarted: () -> Unit = {},
@@ -666,6 +675,7 @@ abstract class FoundationDialog : StyledDialog.Implementation {
                 if (!footerButtons.isEmpty) {
                     DialogActions(
                         footerButtons, StyledDialog.Context.FullscreenAction,
+                        neutralActionPlacement = neutralActionPlacement,
                         Modifier.windowInsetsPadding(
                             scaledSafeInsets.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
                         ).padding(
