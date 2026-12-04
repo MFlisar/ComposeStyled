@@ -46,6 +46,9 @@ data class StyledColorScheme(
 
     // Disable handling
     val disabledAlphaFactors: StyledDisabledAlphaFactors,
+
+    // user color definitions
+    val additionalColorDefinitions: List<Definition> = emptyList(),
 ) {
     /** A semantic color role with its default and supporting foreground colors. */
     @Immutable
@@ -76,7 +79,7 @@ data class StyledColorScheme(
         successSurfaceDef,
         warningDef,
         warningSurfaceDef
-    )
+    ) + additionalColorDefinitions
 
     // ------------------
     // direct colors accessor for convenience

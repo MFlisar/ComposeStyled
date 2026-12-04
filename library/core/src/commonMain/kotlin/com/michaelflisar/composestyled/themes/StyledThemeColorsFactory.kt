@@ -67,24 +67,25 @@ private fun scheme(
     contrast: StyledContrastLevel,
     accents: AccentColors,
 ): StyledColorScheme {
-    val surface = if (isDark) Color(0xFF1B2028) else Color.White
+    val neutralSurface = if (isDark) Color(0xFF1B2028) else Color.White
+    val surface = blend(neutralSurface, accents.primary, if (isDark) 0.06f else 0.04f)
     val surfaceLowest = surface.atTone(if (isDark) 4f else 100f)
     val surfaceLow = surface.atTone(if (isDark) 10f else 96f)
     val surfaceColor = surface.atTone(if (isDark) 12f else 94f)
     val surfaceHigh = surface.atTone(if (isDark) 17f else 92f)
     val surfaceHighest = surface.atTone(if (isDark) 22f else 90f)
     val inverseSurface = surface.atTone(if (isDark) 90f else 20f)
-    val background = blend(surface, accents.primary, if (isDark) 0.035f else 0.025f)
-    val surfaceVariant = blend(surface, accents.primary, if (isDark) 0.12f else 0.075f)
-    val primarySurface = blend(surface, accents.primary, if (isDark) 0.34f else 0.14f)
-    val secondarySurface = blend(surface, accents.secondary, if (isDark) 0.30f else 0.13f)
-    val tertiarySurface = blend(surface, accents.tertiary, if (isDark) 0.30f else 0.13f)
+    val background = blend(neutralSurface, accents.primary, if (isDark) 0.035f else 0.025f)
+    val surfaceVariant = blend(neutralSurface, accents.primary, if (isDark) 0.12f else 0.075f)
+    val primarySurface = blend(neutralSurface, accents.primary, if (isDark) 0.34f else 0.14f)
+    val secondarySurface = blend(neutralSurface, accents.secondary, if (isDark) 0.30f else 0.13f)
+    val tertiarySurface = blend(neutralSurface, accents.tertiary, if (isDark) 0.30f else 0.13f)
     val error = tintStatus(Color(0xFFB3261E), accents.primary)
-    val errorSurface = blend(surface, error, if (isDark) 0.36f else 0.13f)
+    val errorSurface = blend(neutralSurface, error, if (isDark) 0.36f else 0.13f)
     val success = tintStatus(Color(0xFF176B36), accents.primary)
-    val successSurface = blend(surface, success, if (isDark) 0.32f else 0.13f)
+    val successSurface = blend(neutralSurface, success, if (isDark) 0.32f else 0.13f)
     val warning = tintStatus(Color(0xFF825500), accents.primary)
-    val warningSurface = blend(surface, warning, if (isDark) 0.32f else 0.13f)
+    val warningSurface = blend(neutralSurface, warning, if (isDark) 0.32f else 0.13f)
 
     val backgroundDef = definition(background, contrast)
     val surfaceLowestDef = definition(surfaceLowest, contrast)

@@ -201,6 +201,10 @@ object StyledTheme {
  *
  * When [config.dynamicColors] is enabled and dynamic colors are supported, Android system
  * colors provide the base palette instead of [config.colors].
+ *
+ * [additionalColorDefinitions] are included in the resolved color scheme and are considered by
+ * color lookup helpers such as [StyledTheme.contentColorFor] and
+ * [StyledTheme.supportingContentColor].
  */
 @Composable
 fun StyledTheme(
@@ -215,6 +219,7 @@ fun StyledTheme(
     behavior: StyledTheme.Behavior = StyledTheme.Behavior(
         showScrollbars = PlatformDefaults.showScrollbars(platform)
     ),
+    additionalColorDefinitions: List<StyledColorScheme.Definition> = emptyList(),
     customization: (@Composable StyledRegistry.Builder.() -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
@@ -235,7 +240,9 @@ fun StyledTheme(
         } else {
             config.colors
         }
-    val colors = resolvedThemeColors.resolve(config.variant, isDark, contrast)
+    val colors = resolvedThemeColors.resolve(config.variant, isDark, contrast).copy(
+        additionalColorDefinitions = additionalColorDefinitions,
+    )
 
     CompositionLocalProvider(
         LocalPlatform provides platform,

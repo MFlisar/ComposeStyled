@@ -200,7 +200,7 @@ private fun StyledTypography.toMaterial3Typography() = Typography(
 )
 
 /**
- * Existing styled pairs are preserved; tertiary uses secondary, not a status color.
+ * Styled tertiary roles map to the corresponding Material 3 tertiary roles.
  * Missing roles approximate Material tonal targets using luminance, not HCT.
  * Independently supplied light/dark accents can yield different fixed colors.
  */
@@ -217,10 +217,10 @@ private fun StyledColorScheme.toMaterial3ColorScheme(): ColorScheme {
         onSecondary = onSecondary,
         secondaryContainer = secondarySurface,
         onSecondaryContainer = onSecondarySurface,
-        tertiary = secondary,
-        onTertiary = onSecondary,
-        tertiaryContainer = secondarySurface,
-        onTertiaryContainer = onSecondarySurface,
+        tertiary = tertiary,
+        onTertiary = onTertiary,
+        tertiaryContainer = tertiarySurface,
+        onTertiaryContainer = onTertiarySurface,
         background = background,
         onBackground = onBackground,
         surface = surface,
@@ -252,10 +252,10 @@ private fun StyledColorScheme.toMaterial3ColorScheme(): ColorScheme {
         secondaryFixedDim = secondary.atTone(80f),
         onSecondaryFixed = secondary.atTone(10f),
         onSecondaryFixedVariant = secondary.atTone(30f),
-        tertiaryFixed = secondary.atTone(90f),
-        tertiaryFixedDim = secondary.atTone(80f),
-        onTertiaryFixed = secondary.atTone(10f),
-        onTertiaryFixedVariant = secondary.atTone(30f),
+        tertiaryFixed = tertiary.atTone(90f),
+        tertiaryFixedDim = tertiary.atTone(80f),
+        onTertiaryFixed = tertiary.atTone(10f),
+        onTertiaryFixedVariant = tertiary.atTone(30f),
     )
 }
 
