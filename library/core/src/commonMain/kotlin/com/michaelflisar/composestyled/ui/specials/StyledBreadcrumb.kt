@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -19,6 +20,7 @@ import androidx.compose.ui.unit.Dp
 import com.michaelflisar.composestyled.StyledTheme
 import com.michaelflisar.composestyled.classes.IconComposable
 import com.michaelflisar.composestyled.ui.components.StyledClickable
+import com.michaelflisar.composestyled.ui.components.StyledClickableDefaults
 import com.michaelflisar.composestyled.ui.components.StyledIcon
 import com.michaelflisar.composestyled.ui.icons.StyledIcons
 import com.michaelflisar.composestyled.ui.layout.StyledHorizontalScrollContainer
@@ -44,6 +46,7 @@ data class StyledBreadcrumbStyle(
     val currentItemTextStyle: TextStyle,
     val itemSpacing: Dp,
     val separatorSize: Dp,
+    val clickableShape: Shape,
 )
 
 /** Creates theme-based styling for [StyledBreadcrumb]. */
@@ -62,6 +65,7 @@ fun rememberStyledBreadcrumbStyle(
     currentItemTextStyle: TextStyle = itemTextStyle.copy(fontWeight = FontWeight.Medium),
     itemSpacing: Dp = StyledTheme.spacing.small,
     separatorSize: Dp = StyledTheme.sizes.iconSize,
+    clickableShape: Shape = StyledClickableDefaults.shape,
 ): StyledBreadcrumbStyle = remember(
     itemColor,
     currentItemColor,
@@ -70,6 +74,7 @@ fun rememberStyledBreadcrumbStyle(
     currentItemTextStyle,
     itemSpacing,
     separatorSize,
+    clickableShape,
 ) {
     StyledBreadcrumbStyle(
         itemColor = itemColor,
@@ -79,6 +84,7 @@ fun rememberStyledBreadcrumbStyle(
         currentItemTextStyle = currentItemTextStyle,
         itemSpacing = itemSpacing,
         separatorSize = separatorSize,
+        clickableShape = clickableShape,
     )
 }
 
@@ -138,6 +144,7 @@ fun StyledBreadcrumb(
             StyledClickable(
                 onClick = { onClick?.invoke() },
                 enabled = onClick != null,
+                shape = style.clickableShape,
             ) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(style.itemSpacing),

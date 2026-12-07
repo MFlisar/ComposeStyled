@@ -4,7 +4,8 @@
 configurable separator icon. The current item is styled separately and is never
 clickable; earlier items can receive optional click actions. Clickable segments
 use `StyledClickable`, preserving theme-specific feedback without imposing a
-button's minimum width.
+button's minimum width. Their shape defaults to the active theme's clickable
+shape and can be customized with `rememberStyledBreadcrumbStyle(clickableShape = ...)`.
 
 ```kotlin
 StyledBreadcrumb(
@@ -34,6 +35,10 @@ paths remain on one line and can be scrolled horizontally. By default, adding
 items animates the scroll to the end; set `scrollToEndOnItemsAdded = false` to
 disable this behavior. Replacing or removing items does not trigger an
 auto-scroll.
+
+`PreferenceBreadcrumb` uses the active button shape for clickable path segments
+by default. A supplied `StyledBreadcrumbStyle` can customize this through its
+`clickableShape`.
 
 ## Preference navigation
 

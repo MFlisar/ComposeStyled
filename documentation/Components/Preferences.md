@@ -103,7 +103,8 @@ parameter.
 navigation stack also needs to be hoisted.
 Pass the same state to `PreferenceBreadcrumb` to place a breadcrumb anywhere
 around the screen. Its group segments navigate directly to that level; the
-current group is displayed as the final, non-clickable segment.
+current group is displayed as the final, non-clickable segment. Clickable
+segments use the active button shape by default.
 Nested group pages show a title row with a back button by default. When a
 `PreferenceBreadcrumb` already provides navigation, hide that row with
 `rememberPreferenceStyle(openedGroupHeader = PreferenceOpenGroupHeaderStyle.Disabled)`.

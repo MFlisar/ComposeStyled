@@ -6,6 +6,7 @@ import com.michaelflisar.composepreferences.styled.LocalPreferenceStrings
 import com.michaelflisar.composepreferences.styled.PreferenceFilter
 import com.michaelflisar.composepreferences.styled.layout.PreferenceScreenState
 import com.michaelflisar.composestyled.classes.IconComposable
+import com.michaelflisar.composestyled.ui.components.StyledButtonDefaults
 import com.michaelflisar.composestyled.ui.icons.StyledIcons
 import com.michaelflisar.composestyled.ui.specials.StyledBreadcrumb
 import com.michaelflisar.composestyled.ui.specials.StyledBreadcrumbItem
@@ -18,7 +19,9 @@ fun PreferenceBreadcrumb(
     state: PreferenceScreenState,
     modifier: Modifier = Modifier,
     rootLabel: String? = null,
-    style: StyledBreadcrumbStyle = rememberStyledBreadcrumbStyle(),
+    style: StyledBreadcrumbStyle = rememberStyledBreadcrumbStyle(
+        clickableShape = StyledButtonDefaults.shape,
+    ),
     separatorIcon: IconComposable = StyledIcons.Submenu,
     filter: PreferenceFilter? = null,
     showRootItem: Boolean = true,

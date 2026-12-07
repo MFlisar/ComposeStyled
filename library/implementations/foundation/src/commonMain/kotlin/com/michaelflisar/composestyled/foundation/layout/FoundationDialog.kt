@@ -522,7 +522,7 @@ abstract class FoundationDialog : StyledDialog.Implementation {
         } else {
             0f
         }
-        val safeInsets = WindowInsets.safeDrawing
+        val safeInsets = WindowInsets.safeDrawing.exclude(WindowInsets.ime)
         val density = LocalDensity.current
         val layoutDirection = LocalLayoutDirection.current
         val scaledSafeInsets = WindowInsets(

@@ -295,7 +295,8 @@ are commonly used alongside each other on mobile.
 
 Resizing between these two styles preserves remembered workspace body state.
 The host-window selection is independent of keyboard insets; the rendered modal
-still applies safe-area and IME padding to keep content above the keyboard.
+handles system-bar safe-area and IME insets separately to keep content above
+the keyboard without applying the IME height again as body padding.
 Remembered body continuity is not guaranteed when switching to an unrelated
 alert or sheet layout.
 
