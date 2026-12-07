@@ -87,9 +87,11 @@ The body slot receives style-specific `PaddingValues`. Apply them exactly once
 inside the body; renderers do not also apply those body insets. For a scrolling
 `Column`, put `.padding(contentPadding)` after `verticalScroll` so the padding
 scrolls with the content. For a `LazyColumn`, pass the values to its
-`contentPadding`. In content-height alerts, the body does not add top padding
-when a title is present or bottom padding when actions are present; the
-renderer-owned spacing between those slots already provides those insets.
+`contentPadding`. The renderer marks inset-derived body padding as consumed so
+nested layouts do not apply the same system-bar insets again. In content-height
+alerts, the body does not add top padding when a title is present or bottom
+padding when actions are present; the renderer-owned spacing between those slots
+already provides those insets.
 Title, toolbar and action-footer spacing remain renderer-owned.
 
 Fullscreen dialogs use a fade transition by default. Choose `Fade` or

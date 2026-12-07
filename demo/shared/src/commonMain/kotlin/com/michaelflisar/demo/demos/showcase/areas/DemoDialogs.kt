@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -32,14 +33,32 @@ import com.michaelflisar.composestyled.UpdateStyledCustomization
 import com.michaelflisar.composestyled.adaptive.StyledAdaptive
 import com.michaelflisar.composestyled.classes.toIconComposable
 import com.michaelflisar.composestyled.ui.components.StyledButton
+import com.michaelflisar.composestyled.ui.components.StyledInput
+import com.michaelflisar.composestyled.ui.components.StyledListItem
 import com.michaelflisar.composestyled.ui.components.StyledSwitch
 import com.michaelflisar.composestyled.ui.layout.StyledBottomSheet
 import com.michaelflisar.composestyled.ui.layout.StyledDialog
+import com.michaelflisar.composestyled.ui.layout.StyledLazyColumn
 import com.michaelflisar.composestyled.ui.primitives.StyledText
 import com.michaelflisar.composestyled.ui.state.rememberDialogState
 import com.michaelflisar.composestyled.utils.ExpandState
 import com.michaelflisar.demo.helper.RegionContainer
 import com.michaelflisar.demo.helper.SubTitle
+
+private val searchableExercises = listOf(
+    "Running",
+    "Trail running",
+    "Cycling",
+    "Mountain biking",
+    "Swimming",
+    "Rowing",
+    "Strength training",
+    "Yoga",
+    "Hiking",
+    "Tennis",
+    "Basketball",
+    "Cross-country skiing",
+)
 
 @Composable
 internal fun DemoDialogs(baseId: Int, expandState: ExpandState) {
@@ -47,6 +66,7 @@ internal fun DemoDialogs(baseId: Int, expandState: ExpandState) {
         val dialog = rememberDialogState()
         val threeActionDialog = rememberDialogState()
         val fullscreen = rememberDialogState()
+        val searchableDialog = rememberDialogState()
         val toolbarDialog = rememberDialogState()
         val adaptive = rememberDialogState()
         val modalSheet = rememberDialogState()
@@ -71,6 +91,8 @@ internal fun DemoDialogs(baseId: Int, expandState: ExpandState) {
             mutableStateOf(StyledDialog.FullscreenAnimation.SlideDirection.FromRight)
         }
         var positiveEnabled by rememberSaveable { mutableStateOf(true) }
+        var searchQuery by rememberSaveable { mutableStateOf("") }
+        var selectedExercise by rememberSaveable { mutableStateOf<String?>(null) }
         var narrowDialog by rememberSaveable { mutableStateOf(false) }
         var shortContent by rememberSaveable { mutableStateOf(false) }
         var showTitle by rememberSaveable { mutableStateOf(true) }
@@ -316,6 +338,12 @@ internal fun DemoDialogs(baseId: Int, expandState: ExpandState) {
                 StyledText("Three-action dialog")
             }
             StyledButton(onClick = fullscreen::show) { StyledText("Fullscreen dialog") }
+            StyledButton(onClick = {
+                searchQuery = ""
+                searchableDialog.show()
+            }) {
+                StyledText("Searchable fullscreen dialog")
+            }
             StyledButton(onClick = toolbarDialog::show) { StyledText("Toolbar dialog") }
             StyledButton(onClick = adaptive::show) { StyledText("Adaptive editor (resize the window)") }
             StyledButton(onClick = modalSheet::show) { StyledText("Modal bottom sheet") }
@@ -326,6 +354,7 @@ internal fun DemoDialogs(baseId: Int, expandState: ExpandState) {
 
         SubTitle("Action callbacks")
         StyledText("Action callbacks: $actionCount")
+        StyledText("Selected exercise: ${selectedExercise ?: "None"}")
 
         // -------------
         // Dialogs and sheets
@@ -386,6 +415,56 @@ internal fun DemoDialogs(baseId: Int, expandState: ExpandState) {
             title = if (showTitle) ({ StyledText("Edit document") }) else null,
         ) { contentPadding ->
             DialogDemoContent(shortContent, contentPadding)
+        }
+        StyledDialog(
+            state = searchableDialog,
+            style = StyledDialog.Style.Fullscreen(),
+            title = { StyledText("Choose exercise") },
+            buttons = StyledDialog.Buttons(
+                negative = StyledDialog.Button(
+                    label = "Close",
+                    icon = Icons.Default.Close.toIconComposable(),
+                ),
+            ),
+        ) { contentPadding ->
+            val filteredExercises = searchableExercises.filter {
+                it.contains(searchQuery.trim(), ignoreCase = true)
+            }
+            Column(
+                modifier = Modifier.fillMaxSize().padding(contentPadding),
+                verticalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium),
+            ) {
+                StyledInput(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { StyledText("Search exercises") },
+                    placeholder = { StyledText("e.g. cycling") },
+                )
+                if (filteredExercises.isEmpty()) {
+                    Box(
+                        modifier = Modifier.weight(1f).fillMaxWidth(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        StyledText("No exercises found")
+                    }
+                } else {
+                    StyledLazyColumn(
+                        itemSpacing = StyledTheme.spacing.small,
+                        modifier = Modifier.weight(1f).fillMaxWidth(),
+                    ) {
+                        items(filteredExercises, key = { it }) { exercise ->
+                            StyledListItem(
+                                headline = { StyledText(exercise) },
+                                onClick = {
+                                    selectedExercise = exercise
+                                    searchableDialog.dismiss()
+                                },
+                            )
+                        }
+                    }
+                }
+            }
         }
         StyledDialog(
             state = toolbarDialog, properties = properties, buttons = buttons,

@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -661,8 +662,16 @@ abstract class FoundationDialog : StyledDialog.Implementation {
                     scaledSafeInsets.only(WindowInsetsSides.Bottom)
                         .asPaddingValues().calculateBottomPadding()
                 } else 0.dp
+                val contentWindowInsets = if (footerButtons.isEmpty) {
+                    scaledSafeInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
+                } else {
+                    scaledSafeInsets.only(WindowInsetsSides.Horizontal)
+                }
                 val largePadding = StyledTheme.spacing.large
-                Column(Modifier.weight(1f).fillMaxWidth()) {
+                Column(
+                    Modifier.weight(1f).fillMaxWidth()
+                        .consumeWindowInsets(contentWindowInsets),
+                ) {
                     content(
                         PaddingValues(
                             start = largePadding + safePadding.calculateStartPadding(layoutDirection),
