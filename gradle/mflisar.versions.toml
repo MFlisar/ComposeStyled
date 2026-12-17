@@ -17,7 +17,7 @@ composetable =              "0.0.1-alpha06"
 
 # plugins only
 kmpicon =                   "1.0.0"
-kmpdevtools =               "9.4.2" # use the "devTools" task to change the version
+kmpdevtools =               "10.0.4" # use the "devTools" task to change the version
 
 # demos
 democomposables =           "1.0.5"
@@ -25,7 +25,7 @@ democomposables =           "1.0.5"
 [plugins]
 
 # plugins only
-kmpdevtools-buildplugin =           { id = "io.github.mflisar.kmpdevtools.plugins-build-gradle",        version.ref = "kmpdevtools" }
+kmpdevtools-buildplugin =           { id = "io.github.mflisar.kmpdevtools.build-plugin",                version.ref = "kmpdevtools" }
 kmpicon-plugin =                    { id = "io.github.mflisar.kmpicon.plugin",                          version.ref = "kmpicon" }
 
 [libraries]
