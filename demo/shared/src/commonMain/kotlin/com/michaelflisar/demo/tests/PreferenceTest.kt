@@ -1,4 +1,4 @@
-package com.michaelflisar.demo
+package com.michaelflisar.demo.tests
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

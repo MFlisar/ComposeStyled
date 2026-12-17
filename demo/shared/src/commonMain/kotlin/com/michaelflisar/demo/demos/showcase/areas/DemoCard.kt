@@ -62,6 +62,22 @@ internal fun DemoCard(baseId: Int, expandState: ExpandState) {
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             )
         }
+        val longClicks = rememberSaveable { mutableStateOf(0) }
+        StyledCard(
+            modifier = Modifier.fillMaxWidth(),
+            onLongClick = { longClicks.value++ },
+        ) {
+            StyledText("Long-click only: ${longClicks.value}")
+        }
+        val combinedClicks = rememberSaveable { mutableStateOf(0) }
+        val combinedLongClicks = rememberSaveable { mutableStateOf(0) }
+        StyledCard(
+            modifier = Modifier.fillMaxWidth(),
+            onClick = { combinedClicks.value++ },
+            onLongClick = { combinedLongClicks.value++ },
+        ) {
+            StyledText("Click: ${combinedClicks.value}; long-click: ${combinedLongClicks.value}")
+        }
         SubTitle("Cards with Customization")
         StyledCard(
             modifier = Modifier.fillMaxWidth(),

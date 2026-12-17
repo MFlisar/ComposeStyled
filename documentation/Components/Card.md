@@ -18,13 +18,15 @@ All variants support `shape` and optional
 `StyledCardDefaults.customize(colors, border, elevation, borderThickness)`.
 The `colors` argument is optional, so border and/or elevation can be customized
 without overriding colors. A customized border defaults to `1.dp`; override it
-with `borderThickness`. An optional `onClick`
-enables button semantics, keyboard activation and an interaction source;
-`enabled = false` disables the action. Clickable cards apply the active theme's
-minimum interactive height to the visible card surface. The content slot is a
+with `borderThickness`. Optional `onClick` and `onLongClick` callbacks make a
+card interactive; either callback can be used on its own, or both can be
+supplied. `enabled = false` disables both actions. Interactive cards apply the
+active theme's minimum interactive height to the visible card surface. When
+only `onLongClick` is supplied, tapping does nothing and the long-click action
+remains available to accessibility services. The content slot is a
 `ColumnScope`, so children are arranged vertically and can use column-scoped
-modifiers such as `Modifier.align`. Clickable cards center their content when
-there is extra vertical space; non-clickable cards keep the default top
+modifiers such as `Modifier.align`. Interactive cards center their content when
+there is extra vertical space; non-interactive cards keep the default top
 alignment. Filled styles use `CustomColors.filledBackground` and
 `CustomColors.filledForeground`; outlined styles use `textForeground` and the
 optional border color. Material 3 also applies a supplied
@@ -35,8 +37,7 @@ elevation for filled cards and otherwise retains its native default. Cupertino
 cards use no shadow by default. Fluent 2 uses 2 dp for standard cards and 0 dp
 for alternative cards by default; a supplied elevation overrides either
 default.
-Material 3 maps filled cards to `Card` and outlined cards to `OutlinedCard`,
-selecting the clickable overload only when `onClick` is supplied. Cupertino
-and Fluent 2 adapt the same variants to their card appearance and share
-Foundation rendering. Replace a theme's component mapping or renderer through
-`StyledTheme(customization = ...)`.
+Material 3 maps filled cards to `Card` and outlined cards to `OutlinedCard`.
+Cupertino and Fluent 2 adapt the same variants to their card appearance and
+share Foundation rendering. Replace a theme's component mapping or renderer
+through `StyledTheme(customization = ...)`.

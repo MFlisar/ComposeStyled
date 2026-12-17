@@ -3,7 +3,7 @@ package com.michaelflisar.composestyled.cupertino.liquid.components
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -54,6 +54,7 @@ class CupertinoLiquidClickable internal constructor() : StyledClickable.Implemen
     @Composable
     override fun Render(
         onClick: () -> Unit,
+        onLongClick: (() -> Unit)?,
         modifier: Modifier,
         enabled: Boolean,
         interactionSource: MutableInteractionSource?,
@@ -73,18 +74,20 @@ class CupertinoLiquidClickable internal constructor() : StyledClickable.Implemen
             animationSpec = tween(if (!enabled) 0 else if (pressed) 60 else 180),
             label = "CupertinoLiquidClickableOpacity",
         )
+        val interactionModifier = Modifier.combinedClickable(
+            interactionSource = source,
+            indication = null,
+            enabled = enabled,
+            role = Role.Button,
+            onClick = onClick,
+            onLongClick = onLongClick,
+        )
 
         Row(
             modifier = modifier
                 .heightIn(min = minHeight)
                 .clip(shape)
-                .clickable(
-                    interactionSource = source,
-                    indication = null,
-                    enabled = enabled,
-                    role = Role.Button,
-                    onClick = onClick,
-                )
+                .then(interactionModifier)
                 .then(
                     if (keyboardFocus) {
                         Modifier.border(2.dp, StyledTheme.colorScheme.primary, shape)

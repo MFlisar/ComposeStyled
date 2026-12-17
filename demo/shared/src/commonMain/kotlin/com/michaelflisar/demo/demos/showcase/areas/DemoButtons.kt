@@ -64,6 +64,7 @@ internal fun DemoButtons(
         ) {
             StyledClickable(
                 onClick = { showMessage("Default clickable clicked") },
+                onLongClick = { showMessage("Default clickable long-pressed") },
             ) {
                 StyledText("Theme minimum")
             }

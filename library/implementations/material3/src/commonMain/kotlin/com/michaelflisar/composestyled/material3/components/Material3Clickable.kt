@@ -1,6 +1,6 @@
 package com.michaelflisar.composestyled.material3.components
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -46,6 +46,7 @@ class Material3Clickable internal constructor() : StyledClickable.Implementation
     @Composable
     override fun Render(
         onClick: () -> Unit,
+        onLongClick: (() -> Unit)?,
         modifier: Modifier,
         enabled: Boolean,
         interactionSource: MutableInteractionSource?,
@@ -54,16 +55,19 @@ class Material3Clickable internal constructor() : StyledClickable.Implementation
         minHeight: Dp,
         content: @Composable RowScope.() -> Unit,
     ) {
+        val interactionModifier = Modifier.combinedClickable(
+            interactionSource = interactionSource,
+            enabled = enabled,
+            role = Role.Button,
+            onClick = onClick,
+            onLongClick = onLongClick,
+        )
+
         Row(
             modifier = modifier
                 .heightIn(min = maxOf(minHeight, StyledTheme.sizes.minimumInteractiveSize))
                 .clip(shape)
-                .clickable(
-                    interactionSource = interactionSource,
-                    enabled = enabled,
-                    role = Role.Button,
-                    onClick = onClick,
-                )
+                .then(interactionModifier)
                 .padding(contentPadding),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,

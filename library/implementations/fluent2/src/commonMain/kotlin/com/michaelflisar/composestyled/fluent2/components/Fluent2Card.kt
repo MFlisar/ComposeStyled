@@ -61,6 +61,7 @@ class Fluent2Card internal constructor(
         shape: Shape,
         customization: StyledCard.Customization?,
         onClick: (() -> Unit)?,
+        onLongClick: (() -> Unit)?,
         enabled: Boolean,
         interactionSource: MutableInteractionSource?,
         content: @Composable ColumnScope.() -> Unit,
@@ -93,6 +94,7 @@ class Fluent2Card internal constructor(
                 else -> BorderStroke(1.dp, colors.outlineVariant)
             },
             onClick = onClick,
+            onLongClick = onLongClick,
             enabled = enabled,
             interactionSource = interactionSource,
             content = content,

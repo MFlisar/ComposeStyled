@@ -2,7 +2,7 @@ package com.michaelflisar.composestyled.foundation.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -25,6 +25,7 @@ fun FoundationCard(
     shadowElevation: Dp,
     border: BorderStroke?,
     onClick: (() -> Unit)?,
+    onLongClick: (() -> Unit)?,
     enabled: Boolean,
     interactionSource: MutableInteractionSource?,
     content: @Composable ColumnScope.() -> Unit,
@@ -38,13 +39,22 @@ fun FoundationCard(
         border = border,
     ) {
         Column(
-            modifier = if (onClick != null) Modifier.clickable(
-                interactionSource = interactionSource,
-                indication = LocalIndication.current,
-                enabled = enabled,
-                role = Role.Button,
-                onClick = onClick,
-            ) else Modifier,
+            modifier = when {
+                onClick != null -> Modifier.combinedClickable(
+                    interactionSource = interactionSource,
+                    indication = LocalIndication.current,
+                    enabled = enabled,
+                    role = Role.Button,
+                    onClick = onClick,
+                    onLongClick = onLongClick,
+                )
+                onLongClick != null -> Modifier.foundationLongClickable(
+                    interactionSource = interactionSource,
+                    enabled = enabled,
+                    onLongClick = onLongClick,
+                )
+                else -> Modifier
+            },
         ) {
             content()
         }

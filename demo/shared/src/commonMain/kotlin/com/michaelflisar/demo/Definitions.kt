@@ -16,6 +16,7 @@ import com.michaelflisar.demo.demos.libraries.DemoPageChangelog
 import com.michaelflisar.demo.demos.libraries.DemoPagePreferences
 import com.michaelflisar.demo.demos.recipes.DemoPageRecipes
 import com.michaelflisar.demo.demos.showcase.DemoPageShowCase
+import com.michaelflisar.demo.debug.SearchableFullscreenDialogDemo
 import com.michaelflisar.demo.pages.DemoPageInsets
 
 object Definitions {
@@ -47,5 +48,9 @@ object Definitions {
         "Preferences" to @Composable { DemoPagePreferences(onBackPress) },
         "Dialogs" to @Composable { DemoPageComposeDialogs(onBackPress) },
         "Changelog" to @Composable { DemoPageChangelog(onBackPress) },
+    )
+
+    fun createDebugPages(onBackPress: () -> Unit) = listOf(
+        "Search dialog" to @Composable { SearchableFullscreenDialogDemo(onBackPress) },
     )
 }

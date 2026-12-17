@@ -2,9 +2,6 @@ package com.michaelflisar.composestyled.ui.components
 
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -87,9 +84,7 @@ fun StyledExpandableTopBar(
     contentColor: Color = StyledTheme.contentColorFor(containerColor),
     expandedContainerColor: Color = containerColor,
     expandedContentColor: Color = contentColor,
-    windowInsets: WindowInsets = WindowInsets.safeDrawing.only(
-        WindowInsetsSides.Top + WindowInsetsSides.Horizontal
-    ),
+    windowInsets: WindowInsets = StyledTopBarDefaults.windowInsets,
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     title: @Composable () -> Unit,

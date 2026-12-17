@@ -3,7 +3,7 @@ package com.michaelflisar.composestyled.fluent2.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -57,6 +57,7 @@ class Fluent2Clickable internal constructor() : StyledClickable.Implementation {
     @Composable
     override fun Render(
         onClick: () -> Unit,
+        onLongClick: (() -> Unit)?,
         modifier: Modifier,
         enabled: Boolean,
         interactionSource: MutableInteractionSource?,
@@ -87,18 +88,20 @@ class Fluent2Clickable internal constructor() : StyledClickable.Implementation {
         )
         val focusOuter = if (StyledTheme.colorScheme.isDarkTheme) Color.White else Color.Black
         val focusInner = if (StyledTheme.colorScheme.isDarkTheme) Color.Black else Color.White
+        val interactionModifier = Modifier.combinedClickable(
+            interactionSource = source,
+            indication = null,
+            enabled = enabled,
+            role = Role.Button,
+            onClick = onClick,
+            onLongClick = onLongClick,
+        )
 
         Row(
             modifier = modifier
                 .heightIn(min = minHeight)
                 .hoverable(interactionSource = source, enabled = enabled)
-                .clickable(
-                    interactionSource = source,
-                    indication = null,
-                    enabled = enabled,
-                    role = Role.Button,
-                    onClick = onClick,
-                )
+                .then(interactionModifier)
                 .clip(shape)
                 .background(background, shape)
                 .then(

@@ -1,6 +1,8 @@
 package com.michaelflisar.composestyled.material3.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -10,15 +12,18 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.dp
-import com.michaelflisar.composestyled.ui.components.StyledCard
 import com.michaelflisar.composestyled.StyledTheme
+import com.michaelflisar.composestyled.foundation.components.foundationLongClickable
 import com.michaelflisar.composestyled.material3.ProvideStyledLocals
 import com.michaelflisar.composestyled.runtime.InternalComposeStyledApi
+import com.michaelflisar.composestyled.ui.components.StyledCard
 
 class Material3Card internal constructor(
     val variantMapping: VariantMapping,
@@ -58,6 +63,7 @@ class Material3Card internal constructor(
 
     enum class Variant { Filled, Outlined }
 
+    @OptIn(InternalComposeStyledApi::class)
     @Composable
     override fun Render(
         variant: StyledCard.Variant,
@@ -65,6 +71,7 @@ class Material3Card internal constructor(
         shape: Shape,
         customization: StyledCard.Customization?,
         onClick: (() -> Unit)?,
+        onLongClick: (() -> Unit)?,
         enabled: Boolean,
         interactionSource: MutableInteractionSource?,
         content: @Composable ColumnScope.() -> Unit,
@@ -114,20 +121,46 @@ class Material3Card internal constructor(
                 content()
             }
         }
+        val isInteractive = onClick != null || onLongClick != null
+        val cardModifier = if (onLongClick != null) {
+            val clippedModifier = modifier.clip(shape)
+            if (onClick != null) {
+                clippedModifier.combinedClickable(
+                    interactionSource = interactionSource,
+                    indication = LocalIndication.current,
+                    enabled = enabled,
+                    role = Role.Button,
+                    onClick = onClick,
+                    onLongClick = onLongClick,
+                )
+            } else {
+                clippedModifier.foundationLongClickable(
+                    interactionSource = interactionSource,
+                    enabled = enabled,
+                    onLongClick = onLongClick,
+                )
+            }
+        } else {
+            modifier
+        }
         // A custom border is supported by Card; retain the mapped colors and elevation.
 
         if (customBorder != null || mapped == Variant.Filled) {
-            if (onClick == null) {
-                Card(modifier, shape, colors, elevation, customBorder, cardContent)
-            } else {
+            if (onLongClick != null) {
+                Card(cardModifier, shape, colors, elevation, customBorder, cardContent)
+            } else if (onClick != null) {
                 Card(onClick, modifier, enabled, shape, colors, elevation, customBorder, interactionSource, cardContent)
+            } else {
+                Card(modifier, shape, colors, elevation, customBorder, cardContent)
             }
         } else {
-            val outline = CardDefaults.outlinedCardBorder(enabled = onClick == null || enabled)
-            if (onClick == null) {
-                OutlinedCard(modifier, shape, colors, elevation, outline, cardContent)
-            } else {
+            val outline = CardDefaults.outlinedCardBorder(enabled = !isInteractive || enabled)
+            if (onLongClick != null) {
+                OutlinedCard(cardModifier, shape, colors, elevation, outline, cardContent)
+            } else if (onClick != null) {
                 OutlinedCard(onClick, modifier, enabled, shape, colors, elevation, outline, interactionSource, cardContent)
+            } else {
+                OutlinedCard(modifier, shape, colors, elevation, outline, cardContent)
             }
         }
     }

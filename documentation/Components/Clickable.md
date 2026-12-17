@@ -3,7 +3,8 @@
 `StyledClickable` makes custom content act as a button while retaining the
 active theme's click feedback. It applies the theme's button shape and content
 padding by default, but does not impose a minimum width, so short labels stay
-compact in places such as breadcrumbs.
+compact in places such as breadcrumbs. `onClick` is required; an optional
+`onLongClick` adds a long-press action alongside it.
 
 ```kotlin
 StyledClickable(onClick = { navigateBack() }) {
@@ -17,8 +18,9 @@ Its `shape`, `contentPadding` and `minHeight` can be overridden per instance.
 The default minimum height comes from the active theme; `minHeight` changes the
 layout minimum, not the touch-target expansion behavior of a native Material 3
 component. The active theme also supplies click feedback and keyboard
-activation. It uses button semantics. Set `enabled = false` to disable
-interaction, or pass an `interactionSource` to observe the interaction state.
+activation. It uses button semantics, and both actions share the same
+interaction state. Set `enabled = false` to disable both actions, or pass an
+`interactionSource` to observe the interaction state.
 
 ```kotlin
 StyledClickable(

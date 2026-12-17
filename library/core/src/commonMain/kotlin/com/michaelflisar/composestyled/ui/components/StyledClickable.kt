@@ -47,6 +47,7 @@ object StyledClickable {
         @Composable
         fun Render(
             onClick: () -> Unit,
+            onLongClick: (() -> Unit)?,
             modifier: Modifier,
             enabled: Boolean,
             interactionSource: MutableInteractionSource?,
@@ -78,10 +79,11 @@ object StyledClickableDefaults {
 // public API
 // -------------------------
 
-/** A theme-rendered clickable row for custom content, without a button's minimum width. */
+/** A theme-rendered row with click and optional long-click handling, without a button's minimum width. */
 @Composable
 fun StyledClickable(
     onClick: () -> Unit,
+    onLongClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     interactionSource: MutableInteractionSource? = null,
@@ -94,6 +96,7 @@ fun StyledClickable(
 ) {
     LocalStyledRegistry.current[StyledClickable.Key].Render(
         onClick = onClick,
+        onLongClick = onLongClick,
         modifier = modifier.withStyledInputPointerIcon(),
         enabled = enabled,
         interactionSource = interactionSource,

@@ -160,12 +160,16 @@ fun DemoContent(
                     val libraryPages = remember {
                         Definitions.createLibraryPages { selectedDemo.value = -1 }
                     }
+                    val debugPages = remember {
+                        Definitions.createDebugPages { selectedDemo.value = -1 }
+                    }
                     demoStateHolder.SaveableStateProvider(selectedDemo.value) {
                         when (selectedDemo.value) {
                             -1 -> {
                                 SelectDemo(
                                     pages = pages.map { it.first },
                                     libraryDemos = libraryPages.map { it.first },
+                                    debugDemos = debugPages.map { it.first },
                                     selectedDemo = selectedDemo
                                 )
                             }
@@ -174,8 +178,14 @@ fun DemoContent(
                                 pages[selectedDemo.value].second.invoke()
                             }
 
+                            in (pages.size until pages.size + libraryPages.size) -> {
+                                libraryPages[selectedDemo.value - pages.size].second.invoke()
+                            }
+
                             else -> {
-                                libraryPages.getOrNull(selectedDemo.value - pages.size)
+                                debugPages.getOrNull(
+                                    selectedDemo.value - pages.size - libraryPages.size,
+                                )
                                     ?.second?.invoke()
                             }
                         }
@@ -248,6 +258,7 @@ fun DemoContent(
 private fun SelectDemo(
     pages: List<String>,
     libraryDemos: List<String>,
+    debugDemos: List<String>,
     selectedDemo: MutableState<Int>,
 ) {
     val scaffoldColor = StyledTheme.colorScheme.surface
@@ -266,59 +277,84 @@ private fun SelectDemo(
             )
         },
     ) { paddingValues ->
-        Column(
-            verticalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium),
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(StyledTheme.padding.content),
+        StyledVerticalScrollContainer(
+            modifier = Modifier.fillMaxSize().padding(paddingValues),
         ) {
-            StyledText("Demos", style = StyledTheme.typography.titleLarge)
+            Column(
+                verticalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(StyledTheme.padding.content),
+            ) {
+                StyledText("Demos", style = StyledTheme.typography.titleLarge)
 
-            val cols = 2
-            val rowHeight = 64.dp
+                val cols = 2
+                val rowHeight = 64.dp
+                val cellShape = RoundedCornerShape(size = 8.dp)
 
-            val cellShape = RoundedCornerShape(size = 8.dp)
-
-            val rows = ceil(pages.size.toFloat() / cols.toFloat()).toInt()
-            StyledGrid(
-                columns = cols,
-                rows = rows,
-                modifier = Modifier.fillMaxWidth()
-                    .height(rowHeight * rows),
-                spacing = StyledTheme.spacing.medium,
-                contentPadding = PaddingValues(0.dp),
-            ) { row, column ->
-                val demoIndex = row * 2 + column
-                if (demoIndex < pages.size) {
-                    StyledButton(
-                        modifier = Modifier.fillMaxSize(),
-                        onClick = { selectedDemo.value = demoIndex },
-                        shape = cellShape,
-                    ) {
-                        StyledText(pages[demoIndex], textAlign = TextAlign.Center)
+                val rows = ceil(pages.size.toFloat() / cols.toFloat()).toInt()
+                StyledGrid(
+                    columns = cols,
+                    rows = rows,
+                    modifier = Modifier.fillMaxWidth().height(rowHeight * rows),
+                    spacing = StyledTheme.spacing.medium,
+                    contentPadding = PaddingValues(0.dp),
+                ) { row, column ->
+                    val demoIndex = row * cols + column
+                    if (demoIndex < pages.size) {
+                        StyledButton(
+                            modifier = Modifier.fillMaxSize(),
+                            onClick = { selectedDemo.value = demoIndex },
+                            shape = cellShape,
+                        ) {
+                            StyledText(pages[demoIndex], textAlign = TextAlign.Center)
+                        }
                     }
                 }
-            }
 
-            StyledText("Libraries", style = StyledTheme.typography.titleLarge)
+                StyledText("Libraries", style = StyledTheme.typography.titleLarge)
 
-            val rows2 = ceil(libraryDemos.size.toFloat() / cols.toFloat()).toInt()
-            StyledGrid(
-                columns = cols,
-                rows = rows2,
-                modifier = Modifier.fillMaxWidth().height(rowHeight * rows2),
-                spacing = StyledTheme.spacing.medium,
-                contentPadding = PaddingValues(0.dp),
-            ) { row, column ->
-                val demoIndex = row * 2 + column
-                if (demoIndex < libraryDemos.size) {
-                    StyledButton(
-                        modifier = Modifier.fillMaxSize(),
-                        onClick = { selectedDemo.value = pages.size + demoIndex },
-                        shape = cellShape,
-                    ) {
-                        StyledText(libraryDemos[demoIndex])
+                val libraryRows = ceil(libraryDemos.size.toFloat() / cols.toFloat()).toInt()
+                StyledGrid(
+                    columns = cols,
+                    rows = libraryRows,
+                    modifier = Modifier.fillMaxWidth().height(rowHeight * libraryRows),
+                    spacing = StyledTheme.spacing.medium,
+                    contentPadding = PaddingValues(0.dp),
+                ) { row, column ->
+                    val demoIndex = row * cols + column
+                    if (demoIndex < libraryDemos.size) {
+                        StyledButton(
+                            modifier = Modifier.fillMaxSize(),
+                            onClick = { selectedDemo.value = pages.size + demoIndex },
+                            shape = cellShape,
+                        ) {
+                            StyledText(libraryDemos[demoIndex], textAlign = TextAlign.Center)
+                        }
+                    }
+                }
+
+                StyledText("Debug", style = StyledTheme.typography.titleLarge)
+
+                val debugRows = ceil(debugDemos.size.toFloat() / cols.toFloat()).toInt()
+                StyledGrid(
+                    columns = cols,
+                    rows = debugRows,
+                    modifier = Modifier.fillMaxWidth().height(rowHeight * debugRows),
+                    spacing = StyledTheme.spacing.medium,
+                    contentPadding = PaddingValues(0.dp),
+                ) { row, column ->
+                    val demoIndex = row * cols + column
+                    if (demoIndex < debugDemos.size) {
+                        StyledButton(
+                            modifier = Modifier.fillMaxSize(),
+                            onClick = {
+                                selectedDemo.value = pages.size + libraryDemos.size + demoIndex
+                            },
+                            shape = cellShape,
+                        ) {
+                            StyledText(debugDemos[demoIndex], textAlign = TextAlign.Center)
+                        }
                     }
                 }
             }

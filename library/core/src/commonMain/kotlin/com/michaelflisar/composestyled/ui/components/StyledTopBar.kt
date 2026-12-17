@@ -59,6 +59,19 @@ object StyledTopBar {
 }
 
 // -------------------------
+// defaults
+// -------------------------
+
+object StyledTopBarDefaults {
+
+    /** Safe drawing insets for the top and horizontal sides. */
+    val windowInsets: WindowInsets
+        @Composable get() = WindowInsets.safeDrawing.only(
+            WindowInsetsSides.Top + WindowInsetsSides.Horizontal
+        )
+}
+
+// -------------------------
 // public API
 // -------------------------
 
@@ -68,9 +81,7 @@ fun StyledTopBar(
     modifier: Modifier = Modifier,
     containerColor: Color = StyledTheme.colorScheme.surface,
     contentColor: Color = StyledTheme.contentColorFor(containerColor),
-    windowInsets: WindowInsets = WindowInsets.safeDrawing.only(
-        WindowInsetsSides.Top + WindowInsetsSides.Horizontal
-    ),
+    windowInsets: WindowInsets = StyledTopBarDefaults.windowInsets,
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     title: @Composable () -> Unit,
@@ -93,9 +104,7 @@ fun StyledCenterAlignedTopBar(
     modifier: Modifier = Modifier,
     containerColor: Color = StyledTheme.colorScheme.surface,
     contentColor: Color = StyledTheme.contentColorFor(containerColor),
-    windowInsets: WindowInsets = WindowInsets.safeDrawing.only(
-        WindowInsetsSides.Top + WindowInsetsSides.Horizontal
-    ),
+    windowInsets: WindowInsets = StyledTopBarDefaults.windowInsets,
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     title: @Composable () -> Unit,

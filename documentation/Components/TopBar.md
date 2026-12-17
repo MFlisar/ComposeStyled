@@ -5,6 +5,8 @@ Top bars support `Standard` and `CenterAligned` variants, navigation and action
 
 Top bars handle their safe-area insets themselves. Pass
 `WindowInsets(0, 0, 0, 0)` when embedding a bar inside other content.
+The default top and horizontal safe-area insets are also available as
+`StyledTopBarDefaults.windowInsets`.
 
 `StyledButton()` and `StyledIconButton()` use their default role in the
 navigation and action slots. Themes render that default with the bar's actual

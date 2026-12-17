@@ -79,6 +79,7 @@ object StyledCard {
             shape: Shape,
             customization: Customization?,
             onClick: (() -> Unit)?,
+            onLongClick: (() -> Unit)?,
             enabled: Boolean,
             interactionSource: MutableInteractionSource?,
             content: @Composable ColumnScope.() -> Unit,
@@ -121,7 +122,7 @@ object StyledCardDefaults {
 // public API
 // -------------------------
 
-/** Theme-rendered card with optional click handling and Styled content padding. */
+/** Theme-rendered card with optional click and long-click handling and Styled content padding. */
 @Composable
 fun StyledCard(
     modifier: Modifier = Modifier,
@@ -129,6 +130,7 @@ fun StyledCard(
     contentPadding: PaddingValues = StyledCardDefaults.contentPadding,
     customization: StyledCard.Customization? = null,
     onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
     enabled: Boolean = true,
     applyContentPadding: Boolean = true,
     interactionSource: MutableInteractionSource? = null,
@@ -142,6 +144,7 @@ fun StyledCard(
         contentPadding = contentPadding,
         customization = customization,
         onClick = onClick,
+        onLongClick = onLongClick,
         enabled = enabled,
         applyContentPadding = applyContentPadding,
         interactionSource = interactionSource,
@@ -157,6 +160,7 @@ fun StyledOutlinedCard(
     contentPadding: PaddingValues = StyledCardDefaults.contentPadding,
     customization: StyledCard.Customization? = null,
     onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
     enabled: Boolean = true,
     applyContentPadding: Boolean = true,
     interactionSource: MutableInteractionSource? = null,
@@ -169,6 +173,7 @@ fun StyledOutlinedCard(
         contentPadding = contentPadding,
         customization = customization,
         onClick = onClick,
+        onLongClick = onLongClick,
         enabled = enabled,
         applyContentPadding = applyContentPadding,
         interactionSource = interactionSource,
@@ -188,12 +193,14 @@ private fun StyledCardImpl(
     contentPadding: PaddingValues,
     customization: StyledCard.Customization?,
     onClick: (() -> Unit)?,
+    onLongClick: (() -> Unit)?,
     enabled: Boolean,
     applyContentPadding: Boolean,
     interactionSource: MutableInteractionSource?,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val minimumHeightModifier = if (onClick != null) {
+    val isInteractive = onClick != null || onLongClick != null
+    val minimumHeightModifier = if (isInteractive) {
         Modifier.heightIn(min = StyledTheme.sizes.minimumInteractiveSize)
     } else {
         Modifier
@@ -210,12 +217,13 @@ private fun StyledCardImpl(
         shape = shape,
         customization = customization,
         onClick = onClick,
+        onLongClick = onLongClick,
         enabled = enabled,
         interactionSource = interactionSource,
     ) {
         Column(
             modifier = contentModifier,
-            verticalArrangement = if (onClick != null) {
+            verticalArrangement = if (isInteractive) {
                 Arrangement.Center
             } else {
                 Arrangement.Top

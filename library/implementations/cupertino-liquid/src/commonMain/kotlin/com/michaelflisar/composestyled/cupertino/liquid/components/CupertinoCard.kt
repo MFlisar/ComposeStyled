@@ -61,6 +61,7 @@ class CupertinoLiquidCard internal constructor(
         shape: Shape,
         customization: StyledCard.Customization?,
         onClick: (() -> Unit)?,
+        onLongClick: (() -> Unit)?,
         enabled: Boolean,
         interactionSource: MutableInteractionSource?,
         content: @Composable ColumnScope.() -> Unit,
@@ -92,6 +93,7 @@ class CupertinoLiquidCard internal constructor(
                 else -> null
             },
             onClick = onClick,
+            onLongClick = onLongClick,
             enabled = enabled,
             interactionSource = interactionSource,
             content = content,
