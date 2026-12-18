@@ -195,11 +195,28 @@ private fun rememberExpandableSectionStyle(
 }
 
 /**
- * Displays a section with a saveable expanded state when [expanded] is not supplied.
+ * Displays a section whose expansion is managed by the [expanded] state. If omitted, a saveable
+ * state initially set to `true` is remembered. The section toggles this state when clicked.
+ * [onExpansionAnimationFinished] reports the settled state after an expansion or collapse.
  * Create [style] with [rememberStyledExpandableSectionStyle] or
  * [rememberPlainExpandableSectionStyle].
+ *
+ * For coordinated sections, use the controlled overload and derive [expanded] and [onToggle]
+ * from [ExpandState.isExpanded] and [ExpandState.toggle]. Set [ExpandState.singleOnly] to keep
+ * only one section expanded:
+ *
+ * ```kotlin
+ * val id = 1
+ * val expandState = rememberExpandState(singleOnly = true)
+ * StyledExpandableSection(
+ *     title = { StyledText("Details") },
+ *     expanded = expandState.isExpanded(id),
+ *     onToggle = { expandState.toggle(id) },
+ * ) {
+ *     StyledText("Section content")
+ * }
+ * ```
  */
-/** A collapsible content section whose expanded state and presentation are caller-controlled. */
 @Composable
 fun StyledExpandableSection(
     title: @Composable () -> Unit,
@@ -225,12 +242,27 @@ fun StyledExpandableSection(
 }
 
 /**
- * Controlled expandable section. Use [onExpansionAnimationFinished] to observe
- * the settled expanded state, including changes made outside [onToggle].
+ * Displays a controlled expandable section. The caller supplies [expanded] and updates it in
+ * [onToggle]. Use [onExpansionAnimationFinished] to observe the settled state after expansion or
+ * collapse, including changes made outside [onToggle].
  * Create [style] with [rememberStyledExpandableSectionStyle] or
  * [rememberPlainExpandableSectionStyle].
- * Optionally use [ExpandState.isExpanded] for [expanded] and [ExpandState.toggle] for [onToggle]
- * to share general expansion logic or enforce single expansion with [ExpandState.singleOnly].
+ *
+ * For coordinated sections, derive [expanded] from [ExpandState.isExpanded] and implement
+ * [onToggle] with [ExpandState.toggle]. Set [ExpandState.singleOnly] to keep only one section
+ * expanded:
+ *
+ * ```kotlin
+ * val id = 1
+ * val expandState = rememberExpandState(singleOnly = true)
+ * StyledExpandableSection(
+ *     title = { StyledText("Details") },
+ *     expanded = expandState.isExpanded(id),
+ *     onToggle = { expandState.toggle(id) },
+ * ) {
+ *     StyledText("Section content")
+ * }
+ * ```
  */
 @Composable
 fun StyledExpandableSection(
