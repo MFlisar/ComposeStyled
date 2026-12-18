@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.michaelflisar.composestyled.StyledTheme
 import com.michaelflisar.composestyled.ui.specials.StyledExpandableSection
+import com.michaelflisar.composestyled.ui.specials.rememberPlainExpandableSectionStyle
 import com.michaelflisar.composestyled.ui.specials.rememberStyledExpandableSectionStyle
 import com.michaelflisar.composestyled.ui.primitives.StyledText
 import com.michaelflisar.composestyled.utils.ExpandState
@@ -40,6 +41,16 @@ internal fun DemoExpandableSections(baseId: Int, expandState: ExpandState) {
             expanded = customExpanded,
         ) {
             StyledText("The icon placement and colors can be customized.")
+        }
+
+        SubTitle("Plain section")
+        StyledExpandableSection(
+            title = { StyledText("Advanced options") },
+            style = rememberPlainExpandableSectionStyle(
+                iconPlacement = StyledExpandableSection.IconPlacement.Right,
+            ),
+        ) {
+            StyledText("This section has no shared shape, border, or colors.")
         }
     }
 }

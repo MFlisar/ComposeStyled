@@ -39,8 +39,9 @@ import com.michaelflisar.composestyled.utils.ExpandState
 import kotlinx.coroutines.flow.first
 
 /**
- * Styling options for a section with a clickable title and animated expandable content.
- * Create a style with [rememberStyledExpandableSectionStyle].
+ * Presentation options for a section with a clickable title and animated expandable content.
+ * Create a style with [rememberStyledExpandableSectionStyle] or
+ * [rememberPlainExpandableSectionStyle].
  */
 object StyledExpandableSection {
     enum class IconPlacement {
@@ -51,16 +52,17 @@ object StyledExpandableSection {
         val iconPlacement: IconPlacement,
         val hideIconIfNotExpandable: Boolean,
         val contentPadding: PaddingValues,
-        val shape: MutableState<Shape>,
-        val borderColor: MutableState<Color>,
-        val containerColor: MutableState<Color>,
-        val contentColor: MutableState<Color>,
+        val shape: MutableState<Shape?>,
+        val borderColor: MutableState<Color?>,
+        val containerColor: MutableState<Color?>,
+        val contentColor: MutableState<Color?>,
         val applyColorsToTitle: Boolean,
         val applyColorsToContent: Boolean,
+        val headerPadding: PaddingValues = PaddingValues(),
     ) {
         internal fun getRootContainerColor(): Color? {
             return if (applyColorsToTitle && applyColorsToContent) {
-                containerColor.value.takeIf { it != Color.Unspecified }
+                containerColor.value?.takeIf { it != Color.Unspecified }
             } else {
                 null
             }
@@ -68,7 +70,7 @@ object StyledExpandableSection {
 
         internal fun getRootContentColor(): Color? {
             return if (applyColorsToTitle && applyColorsToContent) {
-                contentColor.value.takeIf { it != Color.Unspecified }
+                contentColor.value?.takeIf { it != Color.Unspecified }
             } else {
                 null
             }
@@ -76,7 +78,7 @@ object StyledExpandableSection {
 
         internal fun getTitleContainerColor(): Color? {
             return if (applyColorsToTitle) {
-                containerColor.value.takeIf { it != Color.Unspecified }
+                containerColor.value?.takeIf { it != Color.Unspecified }
             } else {
                 null
             }
@@ -84,7 +86,7 @@ object StyledExpandableSection {
 
         internal fun getContentContainerColor(): Color? {
             return if (applyColorsToContent) {
-                containerColor.value.takeIf { it != Color.Unspecified }
+                containerColor.value?.takeIf { it != Color.Unspecified }
             } else {
                 null
             }
@@ -92,7 +94,7 @@ object StyledExpandableSection {
 
         internal fun getTitleContentColor(): Color? {
             return if (applyColorsToTitle) {
-                contentColor.value.takeIf { it != Color.Unspecified }
+                contentColor.value?.takeIf { it != Color.Unspecified }
             } else {
                 null
             }
@@ -100,7 +102,7 @@ object StyledExpandableSection {
 
         internal fun getContentContentColor(): Color? {
             return if (applyColorsToContent) {
-                contentColor.value.takeIf { it != Color.Unspecified }
+                contentColor.value?.takeIf { it != Color.Unspecified }
             } else {
                 null
             }
@@ -110,13 +112,15 @@ object StyledExpandableSection {
 
 /**
  * Creates a section style with themed defaults and remembered shape/color state.
- * Controls icon placement, content padding, border and whether colors apply to title or content.
+ * Controls icon placement, header and content padding, border, and whether colors
+ * apply to title or content.
  */
 @Composable
 fun rememberStyledExpandableSectionStyle(
     iconPlacement: StyledExpandableSection.IconPlacement = StyledExpandableSection.IconPlacement.Left,
     hideIconIfNotExpandable: Boolean = true,
     contentPadding: PaddingValues = PaddingValues(all = StyledTheme.padding.medium),
+    headerPadding: PaddingValues = PaddingValues(all = StyledTheme.padding.medium),
     shape: Shape = StyledTheme.shapes.small,
     containerColor: Color = StyledTheme.colorScheme.surfaceVariant,
     contentColor: Color = StyledTheme.colorScheme.onSurfaceVariant,
@@ -124,10 +128,63 @@ fun rememberStyledExpandableSectionStyle(
     applyColorsToTitle: Boolean = true,
     applyColorsToContent: Boolean = false,
 ): StyledExpandableSection.Style {
+    return rememberExpandableSectionStyle(
+        iconPlacement = iconPlacement,
+        hideIconIfNotExpandable = hideIconIfNotExpandable,
+        contentPadding = contentPadding,
+        headerPadding = headerPadding,
+        shape = shape,
+        containerColor = containerColor,
+        contentColor = contentColor,
+        borderColor = borderColor,
+        applyColorsToTitle = applyColorsToTitle,
+        applyColorsToContent = applyColorsToContent,
+    )
+}
+
+/**
+ * Creates a plain section style without a shared shape, border, or colors.
+ * Icon placement and header/content padding remain configurable.
+ */
+@Composable
+fun rememberPlainExpandableSectionStyle(
+    iconPlacement: StyledExpandableSection.IconPlacement = StyledExpandableSection.IconPlacement.Left,
+    hideIconIfNotExpandable: Boolean = true,
+    contentPadding: PaddingValues = PaddingValues(all = StyledTheme.padding.medium),
+    headerPadding: PaddingValues = PaddingValues(all = StyledTheme.padding.medium),
+): StyledExpandableSection.Style {
+    return rememberExpandableSectionStyle(
+        iconPlacement = iconPlacement,
+        hideIconIfNotExpandable = hideIconIfNotExpandable,
+        contentPadding = contentPadding,
+        headerPadding = headerPadding,
+        shape = null,
+        containerColor = null,
+        contentColor = null,
+        borderColor = null,
+        applyColorsToTitle = false,
+        applyColorsToContent = false,
+    )
+}
+
+@Composable
+private fun rememberExpandableSectionStyle(
+    iconPlacement: StyledExpandableSection.IconPlacement,
+    hideIconIfNotExpandable: Boolean,
+    contentPadding: PaddingValues,
+    headerPadding: PaddingValues,
+    shape: Shape?,
+    containerColor: Color?,
+    contentColor: Color?,
+    borderColor: Color?,
+    applyColorsToTitle: Boolean,
+    applyColorsToContent: Boolean,
+): StyledExpandableSection.Style {
     return StyledExpandableSection.Style(
         iconPlacement = iconPlacement,
         hideIconIfNotExpandable = hideIconIfNotExpandable,
         contentPadding = contentPadding,
+        headerPadding = headerPadding,
         shape = remember(shape) { mutableStateOf(shape) },
         borderColor = remember(borderColor) { mutableStateOf(borderColor) },
         containerColor = remember(containerColor) { mutableStateOf(containerColor) },
@@ -139,7 +196,8 @@ fun rememberStyledExpandableSectionStyle(
 
 /**
  * Displays a section with a saveable expanded state when [expanded] is not supplied.
- * Customize [style] with [rememberStyledExpandableSectionStyle].
+ * Create [style] with [rememberStyledExpandableSectionStyle] or
+ * [rememberPlainExpandableSectionStyle].
  */
 /** A collapsible content section whose expanded state and presentation are caller-controlled. */
 @Composable
@@ -169,7 +227,8 @@ fun StyledExpandableSection(
 /**
  * Controlled expandable section. Use [onExpansionAnimationFinished] to observe
  * the settled expanded state, including changes made outside [onToggle].
- * Customize [style] with [rememberStyledExpandableSectionStyle].
+ * Create [style] with [rememberStyledExpandableSectionStyle] or
+ * [rememberPlainExpandableSectionStyle].
  * Optionally use [ExpandState.isExpanded] for [expanded] and [ExpandState.toggle] for [onToggle]
  * to share general expansion logic or enforce single expansion with [ExpandState.singleOnly].
  */
@@ -211,6 +270,9 @@ private fun ExpandableSectionContent(
     onExpansionAnimationFinished: (expanded: Boolean) -> Unit,
     content: @Composable () -> Unit,
 ) {
+    val showExpandIcon = canToggle || !style.hideIconIfNotExpandable
+    val sectionShape = style.shape.value
+    val sectionBorderColor = style.borderColor.value
     val visibility = remember { MutableTransitionState(expanded) }
     visibility.targetState = expanded
     val lastReportedExpanded = remember { mutableStateOf(expanded) }
@@ -230,13 +292,16 @@ private fun ExpandableSectionContent(
     Column(
         modifier = modifier
             .then(
-                if (style.borderColor.value != Color.Unspecified) {
-                    Modifier.border(1.dp, style.borderColor.value, style.shape.value)
+                if (sectionShape != null &&
+                    sectionBorderColor != null &&
+                    sectionBorderColor != Color.Unspecified
+                ) {
+                    Modifier.border(1.dp, sectionBorderColor, sectionShape)
                 } else {
                     Modifier
                 }
             )
-            .clip(style.shape.value)
+            .then(sectionShape?.let { Modifier.clip(it) } ?: Modifier)
             .then(
                 style.getRootContainerColor()?.let {
                     Modifier.background(it)
@@ -250,10 +315,12 @@ private fun ExpandableSectionContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .then(
-                        if (style.borderColor.value != Color.Unspecified) {
+                        if (sectionBorderColor != null &&
+                            sectionBorderColor != Color.Unspecified
+                        ) {
                             Modifier
                         } else {
-                            Modifier.clip(style.shape.value)
+                            sectionShape?.let { Modifier.clip(it) } ?: Modifier
                         }
                     )
                     .then(
@@ -264,22 +331,16 @@ private fun ExpandableSectionContent(
                     .clickable(canToggle) {
                         onToggle()
                     }
-                    .padding(
-                        start = 0.dp,
-                        bottom = StyledTheme.padding.medium,
-                        top = StyledTheme.padding.medium,
-                        end = 0.dp
-                    ),
+                    .padding(style.headerPadding),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                if (style.iconPlacement == StyledExpandableSection.IconPlacement.Left && (canToggle || !style.hideIconIfNotExpandable)) {
+                if (style.iconPlacement == StyledExpandableSection.IconPlacement.Left && showExpandIcon) {
                     StyledExpandIcon(
                         expanded = expanded,
                         modifier = Modifier,
                         rotationDirection = StyledExpandIcon.RotationDirection.CounterClockwise,
                         color = style.getTitleContentColor() ?: LocalStyledContentColor.current
                     )
-                } else {
                     Spacer(modifier = Modifier.width(StyledTheme.padding.medium))
                 }
 
@@ -294,14 +355,13 @@ private fun ExpandableSectionContent(
                     }
                 }
 
-                if (style.iconPlacement == StyledExpandableSection.IconPlacement.Right && (canToggle || !style.hideIconIfNotExpandable)) {
+                if (style.iconPlacement == StyledExpandableSection.IconPlacement.Right && showExpandIcon) {
+                    Spacer(modifier = Modifier.width(StyledTheme.padding.medium))
                     StyledExpandIcon(
                         expanded = expanded,
                         rotationDirection = StyledExpandIcon.RotationDirection.Clockwise,
                         color = style.getTitleContentColor() ?: LocalStyledContentColor.current
                     )
-                } else {
-                    Spacer(modifier = Modifier.width(StyledTheme.padding.medium))
                 }
             }
         }
