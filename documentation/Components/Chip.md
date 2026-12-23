@@ -19,3 +19,6 @@ provided. Omitted colors retain each renderer's defaults. To customize Material
 3's variant mapping, register a
 configured `Material3Chip.create(...)` through
 `StyledTheme(customization = ...)`.
+
+For static, non-interactive labels such as categories or tags, use
+[`StyledTag`](Tag.md) instead of supplying an empty `onClick`.

@@ -16,6 +16,7 @@ import com.michaelflisar.composestyled.ui.components.StyledChipDefaults
 import com.michaelflisar.composestyled.ui.components.StyledOutlinedChip
 import com.michaelflisar.composestyled.ui.components.StyledOutlinedSelectableChip
 import com.michaelflisar.composestyled.ui.components.StyledSelectableChip
+import com.michaelflisar.composestyled.ui.components.StyledTag
 import com.michaelflisar.composestyled.ui.primitives.StyledText
 import com.michaelflisar.composestyled.utils.ExpandState
 import com.michaelflisar.demo.helper.RegionContainer
@@ -33,6 +34,22 @@ internal fun DemoChips(
         id = baseId + 1,
         expanded = expandState,
     ) {
+        SubTitle("Non-interactive tags")
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium),
+            verticalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium),
+        ) {
+            StyledTag {
+                StyledText("Kotlin")
+            }
+            StyledTag(
+                containerColor = StyledTheme.colorScheme.primarySurface,
+                contentColor = StyledTheme.colorScheme.onPrimarySurface,
+            ) {
+                StyledText("Compose")
+            }
+        }
+
         SubTitle("Clickable")
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium),
