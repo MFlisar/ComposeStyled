@@ -33,6 +33,21 @@ fun StyledPopupContainer(
     popup: @Composable StyledPopupContainerScope.() -> Unit,
     content: @Composable () -> Unit,
 ) {
+    StyledPopupContainerImpl(
+        modifier = modifier,
+        propagateMinConstraints = false,
+        popup = popup,
+        content = content,
+    )
+}
+
+@Composable
+internal fun StyledPopupContainerImpl(
+    modifier: Modifier,
+    propagateMinConstraints: Boolean,
+    popup: @Composable StyledPopupContainerScope.() -> Unit,
+    content: @Composable () -> Unit,
+) {
     val width = remember { mutableIntStateOf(0) }
     val windowOriginOnScreen = remember { mutableStateOf<Offset?>(null) }
     val scope = remember { StyledPopupContainerScope(width, windowOriginOnScreen) }
@@ -50,6 +65,7 @@ fun StyledPopupContainer(
                 windowOriginOnScreen.value = origin
             }
         },
+        propagateMinConstraints = propagateMinConstraints,
     ) {
         content()
         scope.popup()

@@ -1,5 +1,7 @@
 package com.michaelflisar.demo.demos.showcase.areas
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -7,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.michaelflisar.composestyled.StyledTheme
@@ -14,6 +17,7 @@ import com.michaelflisar.composestyled.classes.CustomColors
 import com.michaelflisar.composestyled.classes.toIconComposable
 import com.michaelflisar.composestyled.ui.components.StyledButton
 import com.michaelflisar.composestyled.ui.components.StyledButtonDefaults
+import com.michaelflisar.composestyled.ui.components.StyledCheckbox
 import com.michaelflisar.composestyled.ui.components.StyledPopupDropdown
 import com.michaelflisar.composestyled.ui.components.StyledPopupDropdownDefaults
 import com.michaelflisar.composestyled.ui.components.StyledPopupMenu
@@ -47,6 +51,7 @@ internal fun DemoDropdowns(baseId: Int, expandState: ExpandState) {
         }
     }
     val selected = rememberSaveable { mutableStateOf(items.first()) }
+    val weightedCheckbox = rememberSaveable { mutableStateOf(false) }
     val index = rememberSaveable { mutableStateOf(-1) }
     val selectedItems = rememberSaveable { mutableStateOf(listOf(items.first())) }
     val selectedIndices = rememberSaveable { mutableStateOf(listOf(2, 0)) }
@@ -162,6 +167,23 @@ internal fun DemoDropdowns(baseId: Int, expandState: ExpandState) {
                 text = "Unavailable",
                 enabled = false,
                 onClick = {},
+            )
+        }
+        SubTitle("Weighted row")
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(StyledTheme.spacing.medium),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            StyledCheckbox(
+                checked = weightedCheckbox,
+                modifier = Modifier.weight(1f),
+                label = { StyledText("Workouts") },
+            )
+            StyledPopupButtonMenu(
+                modifier = Modifier.weight(1f),
+                triggerContent = { StyledText("Date range") },
+                menu = buttonMenu,
             )
         }
         StyledPopupButtonMenu(

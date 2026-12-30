@@ -65,6 +65,9 @@ to close only the current submenu and its descendants.
 `StyledPopupButtonMenu` uses a `StyledButton` variant and supports `enabled`,
 `interactionSource`, `shape` and button `customization`. Its caller-owned
 `expanded` state is a `MutableState<Boolean>`; when omitted, it is remembered.
+The trigger modifier for either menu API applies to the popup anchor layout, so
+layout modifiers such as `weight` participate correctly when a menu is a child
+of a `Row`.
 `StyledPopupIconButtonMenu` uses `StyledIconButton.Customization` and also
 supports `iconSize`, `iconPaddingValues` and `tint`. Both APIs share the same
 menu width, shape, colors, offset, maximum height and animation options. Set

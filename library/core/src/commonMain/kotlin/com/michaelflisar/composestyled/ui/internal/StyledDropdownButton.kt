@@ -37,6 +37,7 @@ import com.michaelflisar.composestyled.ui.components.StyledPopupMenu
 import com.michaelflisar.composestyled.ui.components.StyledPopupMenuDefaults
 import com.michaelflisar.composestyled.ui.components.StyledPopupMenuScope
 import com.michaelflisar.composestyled.ui.overlay.StyledPopupContainer
+import com.michaelflisar.composestyled.ui.overlay.StyledPopupContainerImpl
 import com.michaelflisar.composestyled.ui.primitives.StyledExpandIcon
 
 // -------------------------
@@ -270,6 +271,7 @@ internal fun StyledDropdownButton(
     content: @Composable RowScope.() -> Unit,
 ) {
     StyledPopupMenuAnchor(
+        modifier = modifier,
         menu = menu,
         enabled = enabled,
         expanded = expanded,
@@ -291,7 +293,6 @@ internal fun StyledDropdownButton(
             StyledButton(
                 onClick = onClick,
                 variant = variant,
-                modifier = modifier,
                 enabled = enabled,
                 interactionSource = interactionSource,
                 shape = shape,
@@ -313,6 +314,7 @@ internal fun StyledDropdownButton(
 
 @Composable
 internal fun StyledPopupMenuAnchor(
+    modifier: Modifier = Modifier,
     menu: @Composable StyledPopupMenuScope.() -> Unit,
     enabled: Boolean,
     expanded: MutableState<Boolean>,
@@ -330,7 +332,9 @@ internal fun StyledPopupMenuAnchor(
         if (!enabled) expanded.value = false
     }
 
-    StyledPopupContainer(
+    StyledPopupContainerImpl(
+        modifier = modifier,
+        propagateMinConstraints = true,
         popup = {
             StyledPopupMenu(
                 expanded = expanded.value && enabled,

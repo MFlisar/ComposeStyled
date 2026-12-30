@@ -501,6 +501,7 @@ fun StyledPopupIconButtonMenu(
     menu: @Composable StyledPopupMenuScope.() -> Unit,
 ) {
     StyledPopupMenuAnchor(
+        modifier = modifier,
         menu = menu,
         enabled = enabled,
         expanded = expanded,
@@ -515,7 +516,6 @@ fun StyledPopupIconButtonMenu(
     ) { onClick, _ ->
         StyledIconButton(
             onClick = onClick,
-            modifier = modifier,
             enabled = enabled,
             interactionSource = interactionSource,
             variant = variant,
